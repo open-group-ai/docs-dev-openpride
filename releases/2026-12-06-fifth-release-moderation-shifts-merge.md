@@ -72,3 +72,23 @@ These are unchanged by this release: the iOS App Store submission (through Boss)
   - The dev and prod worker logs show `source_refresh` `job_ok`; there are no sources yet, so it refreshed 0.
   - The dev admin browser check at 1440 and 390 passed with a synthetic internal admin and sources, which were deleted afterwards.
   - Production: `/admin/sources` returns 401 unauthenticated, and the guest checks pass (14/14).
+
+## Follow-up release: consented team invitations (PR open-group-ai/openpride#7 → main `9e3abfc`, develop `9b6c78d` + i18n/layout fixes)
+- Migration `0011_org_invites.sql` (additive): `org_invites`.
+- **What was wrong.** Adding a teammate put them on the team immediately, and an unknown email got `user_not_found`, which revealed whether an email has an account.
+- **What happens now:**
+  - Inviting creates an invitation, valid 14 days, matched on the invitee's verified email.
+  - The response is identical whether or not the email has an account.
+  - An invitee who has blocked the inviter is never notified or shown the invitation.
+  - The invitee accepts or declines under Organize › Team invitations, and the inviter is notified on accept.
+- **Least privilege:**
+  - only the owner grants, changes or removes admins;
+  - the owner's role is fixed;
+  - members can leave;
+  - owners and admins can revoke pending invitations.
+- Every step is audited and appears in the partner team history (labels in PT-PT, EN and ES).
+- **Bug found during the dev browser review:** at 390 px the pending-invitation email wrapped across three lines beside the role badge. Rows now wrap so the email has its own line. I also aligned the PT-PT strings with the informal register of existing notifications, and the notice names the admin tab exactly.
+- **Verification:**
+  - New `org-invites.db.test.ts` 1/1. `partner`, `citylaunch`, `workflows` and `moderation-shifts` suites pass, as do both typechecks.
+  - Dev browser check at 1440 and 390: 22/22, with synthetic accounts deleted afterwards.
+  - Production: the new endpoints return 401 unauthenticated, guest checks pass (14/14), and there are 0 invites and 0 QA or AI accounts.
