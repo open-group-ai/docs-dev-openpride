@@ -54,3 +54,21 @@ The organizer event editor scrolled sideways at 390 px. The new slot stepper and
 
 ## Not changed / still blocked
 These are unchanged by this release: the iOS App Store submission (through Boss), the pilot city launch (needs real partners, sources and a steward), OpenParty and OpenMedia contracts, Apple keys, payments, and iOS metrics on mac128.
+
+## Follow-up release: scheduled source refresh (PR open-group-ai/openpride#6 → main `523f535`, develop `622e981`)
+- Migration `0010_source_refresh.sql` (additive): `graph_sources.last_refresh_at` and `last_refresh`.
+- **Which sources refresh.** The hourly `source_refresh` job re-fetches a source once its daily, weekly or monthly interval is due, if it meets all of these:
+  - enabled;
+  - terms reviewed;
+  - not demo;
+  - at least one human-committed import, whose format it reuses.
+- **What a refresh does:**
+  - Records the source still lists unchanged are confirmed: `last_verified_at` is updated and stale-unlisted events are relisted.
+  - New, changed and duplicate records are **never auto-published**. Human admins get a `source.changes_pending` notice only when the waiting count changes.
+  - A failure marks the source failing, records the error and is audited (`import.auto_refresh_failed`).
+- Admin › City launch shows each source's last refresh, events confirmed, changes to review and failures.
+- **Verification:**
+  - `imports.db.test.ts` 7/7, including a new refresh test: confirm, relist, no auto-publish, single notice, not-yet-due skip, failure. `citylaunch` 7/7, `unit` 6/6 and `moderation-shifts` 4/4 also pass, as do both typechecks.
+  - The dev and prod worker logs show `source_refresh` `job_ok`; there are no sources yet, so it refreshed 0.
+  - The dev admin browser check at 1440 and 390 passed with a synthetic internal admin and sources, which were deleted afterwards.
+  - Production: `/admin/sources` returns 401 unauthenticated, and the guest checks pass (14/14).
