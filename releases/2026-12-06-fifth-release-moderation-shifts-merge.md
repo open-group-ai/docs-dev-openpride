@@ -1,0 +1,56 @@
+# Fifth production release — moderation gaps, volunteer shift limits, cross-source merge (2026-12-06)
+
+Task: OP-EVO-2026-12-06-01, third pass: §2.5 moderation gap audit, §2.4 volunteer shift limits, §2.1 cross-source dedup and stale auto-hide, plus a §4 mobile layout fix.
+Release: PR open-group-ai/openpride#5 → main `537c941` (develop `732a104`, `f6e0200`).
+
+## Delivered
+- Migration `0009_moderation_shifts_provenance.sql` (additive and idempotent). It adds:
+  - `hidden_at` on `groups` and `organizations`;
+  - `reports.restore`;
+  - a unique index for one appeal per decision, and a partial unique index for one open report per reporter and target;
+  - `events.volunteer_shift_cap` (1–20);
+  - the `event_source_links` table;
+  - `events.stale_hidden_at`.
+- **Moderation gaps (§2.5)**, with shared helpers in `apps/api/src/lib/moderation.ts`:
+  - **Reports:** a report on a missing target returns 404. A repeat open report returns the existing report instead of creating a duplicate.
+  - **Appeals:** ownership is checked for posts, comments, users, events, groups and organizations. One appeal is allowed per decision (`409 already_appealed`). Filing an appeal is audited.
+  - **Reversible hiding:** a hide action stores the prior state, and an overturned appeal restores it exactly. Groups and organizations can now be hidden; a hidden group is read-only, and a hidden organization is removed from listings, search, city pages, AI tools, metadata and the sitemap.
+  - **Blocks:** a member blocked by the creator can't use event discussion or volunteer signup, and is not sent group invites. Hidden posts are excluded from replies.
+  - **Unblocking** is per kind (`DELETE /me/blocks/:id?kind=`), so removing a block keeps a mute.
+- **Volunteer shift limits (§2.4):**
+  - Signup locks the event row and is idempotent.
+  - It refuses closed events (past, cancelled or unpublished), full roles, signups over the per-event shift cap, and shifts that overlap another shift on any event.
+  - Every signup is audited.
+  - Organizers get a shift-cap control and a −/+ slot stepper that can't drop below the roster (`slots_below_filled`).
+  - Changing shift times notifies the volunteers affected (`volunteer.shift_changed`).
+  - Organizers can message volunteers, either all of them or one role (in-app only, 10 per day, audited; contacts stay private).
+- **Cross-source dedup and stale auto-hide (§2.1):**
+  - Committing a "duplicate" row now **merges** it into the existing event and records an `event_source_links` row, so the second source's provenance is kept. Re-importing it shows as linked, and rolling back removes the link.
+  - The event page shows "Also listed by …".
+  - An hourly `stale_sweep` job unlists imported events that no enabled source has confirmed for 28 days, or whose source was switched off. They are never deleted. Confirming, updating or linking relists them. Events made private by a moderator or organizer are untouched.
+  - Switching a source on or off triggers the sweep immediately.
+- **UX (§4):** the event page explains the volunteer cap and the no-overlap rule and shows a notice when an event is stale. Role rows wrap on 390 px screens.
+
+## Bug found during the dev browser review
+The organizer event editor scrolled sideways at 390 px. The new slot stepper and the delete button squeezed the role text into a narrow column. Role rows now wrap so the controls sit on their own line on mobile (`f6e0200`). Rechecked at 1440 and 390 with no horizontal scroll.
+
+## Verification
+- **Targeted API tests** (local disposable DB):
+  - `moderation-shifts.db.test.ts` 4/4 (new);
+  - `imports.db.test.ts` 6/6, with link, re-import and `also_listed_by` assertions;
+  - unit, partner, citylaunch, activation, workflows and connectors suites pass (29), as do rsvp and citygraph (11);
+  - the API and web typechecks pass.
+- **Dev browser QA** (`qa3-verify.mjs`, synthetic `account_type 'ai'` accounts labelled for deletion), all passing at 1440 and 390 with no console errors:
+  - the overlap rule is explained, and an overlapping signup is refused with a clear message;
+  - the blocks list shows mute and block separately, and unblocking keeps the mute;
+  - shift cap saved, slot stepper works, a message reached 1 volunteer, and the volunteer received both notices in-app;
+  - no horizontal scroll.
+  The QA accounts and event were deleted from dev afterwards (`qa-%@example.org` count is 0).
+- **Production** (`537c941`, migration 0009 applied):
+  - the new endpoints return 401 unauthenticated;
+  - the guest browser check (`prod4.mjs`) passes at 1440 and 390 with no console errors;
+  - prod data has 0 QA or AI accounts, 0 QA or demo events, and 0 stale-hidden events or source links (no imports have run in production yet).
+- **Performance budgets** in production (mobile 390, 4× CPU, cold cache): LCP 1.59–2.00 s, CLS ≤ 0.005, API p95 ≤ 117 ms.
+
+## Not changed / still blocked
+These are unchanged by this release: the iOS App Store submission (through Boss), the pilot city launch (needs real partners, sources and a steward), OpenParty and OpenMedia contracts, Apple keys, payments, and iOS metrics on mac128.
