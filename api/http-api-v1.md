@@ -1,0 +1,243 @@
+# OpenPride HTTP API (v1)
+
+Generated from `openpride/apps/api/src/routes/*.ts` on 2026-12-05 (167 routes, rev 16f33c2). Source of truth is the code; regenerate when routes change.
+
+## Conventions
+
+- JSON over HTTPS; base path `/api/v1`. Responses on `/api/*` carry `Cache-Control: no-store`.
+- Session: `__Host-op_session` cookie (HttpOnly, Secure, SameSite=Lax). State-changing requests require the `X-CSRF-Token` header (value returned by `GET /api/v1/me` / auth responses) and a same-origin `Origin`.
+- Errors: `{ "error": "<code>" }` with 4xx codes; 5xx return `server_error` only (details logged server-side, never returned).
+- Admin routes require the `admin` role (moderation routes accept `moderator`). Every admin mutation writes an `audit_log` row.
+- Agent actions (`/concierge`) are *proposed* first; nothing executes until `POST /concierge/:runId/confirm`, which re-checks authorization, executes, reads back state and stores a receipt.
+
+Health: `GET /healthz`, `GET /readyz` (db + applied migrations + revision), `GET /api/v1/revision`, `GET /robots.txt`, `GET /sitemap.xml`.
+
+Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that stops at `awaiting_confirmation` when it proposes writes; `POST /api/v1/concierge/runs/:id/confirm` executes, reads back and stores `run.receipt`. Idempotency via `idempotencyKey` (replay returns `replayed: true`).
+
+
+## auth
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/auth/login` |
+| POST | `/api/v1/auth/logout` |
+| POST | `/api/v1/auth/magic-link` |
+| POST | `/api/v1/auth/magic-link/verify` |
+| GET | `/api/v1/auth/methods` |
+| POST | `/api/v1/auth/password-reset` |
+| POST | `/api/v1/auth/password-reset/confirm` |
+| POST | `/api/v1/auth/signup` |
+| GET | `/api/v1/me` |
+| PATCH | `/api/v1/me` |
+| GET | `/api/v1/me/access-history` |
+| POST | `/api/v1/me/consents` |
+| POST | `/api/v1/me/delete` |
+| GET | `/api/v1/me/export` |
+| GET | `/api/v1/me/sessions` |
+| DELETE | `/api/v1/me/sessions/:id` |
+
+## public
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/events` |
+| GET | `/api/v1/events/:id/calendar.ics` |
+| GET | `/api/v1/events/:ref` |
+| GET | `/api/v1/groups` |
+| GET | `/api/v1/integrations` |
+| GET | `/api/v1/news` |
+| GET | `/api/v1/news-sources` |
+| GET | `/api/v1/news/:id` |
+| GET | `/api/v1/organizations` |
+| GET | `/api/v1/organizations/:slug` |
+| GET | `/api/v1/profiles/:id` |
+| GET | `/api/v1/resources` |
+| GET | `/api/v1/search` |
+
+## member
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/events/:id/rsvp` |
+| GET | `/api/v1/me/blocks` |
+| DELETE | `/api/v1/me/blocks/:id` |
+| PUT | `/api/v1/me/blocks/:id` |
+| GET | `/api/v1/me/calendar` |
+| GET | `/api/v1/me/calendar.ics` |
+| DELETE | `/api/v1/me/follows/organization/:id` |
+| PUT | `/api/v1/me/follows/organization/:id` |
+| GET | `/api/v1/me/home` |
+| GET | `/api/v1/me/moderation` |
+| GET | `/api/v1/me/notifications` |
+| POST | `/api/v1/me/notifications/read` |
+| GET | `/api/v1/me/plans` |
+| POST | `/api/v1/me/plans` |
+| DELETE | `/api/v1/me/plans/:id` |
+| PATCH | `/api/v1/me/plans/:id` |
+| POST | `/api/v1/me/plans/:id/invite` |
+| POST | `/api/v1/me/plans/:id/respond` |
+| GET | `/api/v1/me/saved` |
+| DELETE | `/api/v1/me/saved/:kind/:id` |
+| PUT | `/api/v1/me/saved/:kind/:id` |
+| POST | `/api/v1/reports` |
+| POST | `/api/v1/reports/:id/appeal` |
+| POST | `/api/v1/volunteer-roles/:id/signup` |
+
+## community
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/events/:id/discussion` |
+| POST | `/api/v1/events/:id/discussion` |
+| GET | `/api/v1/feed` |
+| POST | `/api/v1/groups` |
+| POST | `/api/v1/groups/:id/invite` |
+| POST | `/api/v1/groups/:id/join` |
+| POST | `/api/v1/groups/:id/leave` |
+| GET | `/api/v1/groups/:id/members` |
+| POST | `/api/v1/groups/:id/members/:userId` |
+| GET | `/api/v1/groups/:slug` |
+| POST | `/api/v1/posts` |
+| DELETE | `/api/v1/posts/:id` |
+| GET | `/api/v1/posts/:id/comments` |
+| POST | `/api/v1/posts/:id/comments` |
+| POST | `/api/v1/posts/:id/react` |
+| POST | `/api/v1/posts/:id/vote` |
+
+## organize
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/me/orgs` |
+| GET | `/api/v1/organize/events` |
+| POST | `/api/v1/organize/events` |
+| DELETE | `/api/v1/organize/events/:id` |
+| GET | `/api/v1/organize/events/:id` |
+| PUT | `/api/v1/organize/events/:id` |
+| POST | `/api/v1/organize/events/:id/announce` |
+| POST | `/api/v1/organize/events/:id/cancel` |
+| POST | `/api/v1/organize/events/:id/publish` |
+| POST | `/api/v1/organize/events/:id/roles` |
+| POST | `/api/v1/organize/events/:id/social` |
+| POST | `/api/v1/organize/extract` |
+| DELETE | `/api/v1/organize/roles/:roleId` |
+| PATCH | `/api/v1/organize/social/:draftId` |
+| POST | `/api/v1/orgs` |
+| PATCH | `/api/v1/orgs/:id` |
+| POST | `/api/v1/orgs/:id/claim` |
+| GET | `/api/v1/orgs/:id/members` |
+| POST | `/api/v1/orgs/:id/members` |
+| DELETE | `/api/v1/orgs/:id/members/:userId` |
+
+## cities
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/cities` |
+| GET | `/api/v1/cities/:slug` |
+| GET | `/api/v1/cities/:slug/map` |
+| POST | `/api/v1/corrections` |
+| GET | `/api/v1/places` |
+| GET | `/api/v1/places/:slug` |
+
+## passport
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/me/passport` |
+| POST | `/api/v1/me/passport` |
+| DELETE | `/api/v1/me/passport/:id` |
+| PATCH | `/api/v1/me/passport/:id` |
+| DELETE | `/api/v1/me/passport/:id/share` |
+| POST | `/api/v1/me/passport/:id/share` |
+| POST | `/api/v1/me/passport/delete-all` |
+| GET | `/api/v1/me/passport/export` |
+| GET | `/api/v1/me/passport/settings` |
+| PUT | `/api/v1/me/passport/settings` |
+| GET | `/api/v1/passport/shared/:token` |
+
+## plans
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/plan-invites/:token` |
+| POST | `/api/v1/plan-invites/:token/join` |
+| GET | `/api/v1/plans/:id` |
+| GET | `/api/v1/plans/:id/calendar.ics` |
+| GET | `/api/v1/plans/:id/invites` |
+| POST | `/api/v1/plans/:id/invites` |
+| DELETE | `/api/v1/plans/:id/invites/:inviteId` |
+| POST | `/api/v1/plans/:id/items` |
+| DELETE | `/api/v1/plans/:id/items/:itemId` |
+| PATCH | `/api/v1/plans/:id/items/:itemId` |
+| PUT | `/api/v1/plans/:id/items/:itemId/vote` |
+| POST | `/api/v1/plans/:id/leave` |
+| PATCH | `/api/v1/plans/:id/me` |
+
+## concierge
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/concierge` |
+| POST | `/api/v1/concierge/:runId/cancel` |
+| POST | `/api/v1/concierge/:runId/confirm` |
+| DELETE | `/api/v1/concierge/history` |
+| GET | `/api/v1/concierge/history` |
+
+## workflows
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/concierge/runs` |
+| GET | `/api/v1/concierge/runs/:id` |
+| POST | `/api/v1/concierge/runs/:id/cancel` |
+| POST | `/api/v1/concierge/runs/:id/confirm` |
+| POST | `/api/v1/concierge/runs/:id/resume` |
+| GET | `/api/v1/concierge/tools` |
+| GET | `/api/v1/concierge/workflows` |
+| POST | `/api/v1/concierge/workflows/:name` |
+
+## admin
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/admin/ai` |
+| GET | `/api/v1/admin/appeals` |
+| POST | `/api/v1/admin/appeals/:id` |
+| GET | `/api/v1/admin/audit` |
+| POST | `/api/v1/admin/claims/:id` |
+| GET | `/api/v1/admin/flags` |
+| PUT | `/api/v1/admin/flags/:key` |
+| GET | `/api/v1/admin/integrations` |
+| POST | `/api/v1/admin/integrations/check` |
+| POST | `/api/v1/admin/integrations/openparty/sync` |
+| GET | `/api/v1/admin/news/items` |
+| PATCH | `/api/v1/admin/news/items/:id` |
+| GET | `/api/v1/admin/news/sources` |
+| POST | `/api/v1/admin/news/sources` |
+| PATCH | `/api/v1/admin/news/sources/:id` |
+| POST | `/api/v1/admin/news/sources/:id/fetch` |
+| GET | `/api/v1/admin/orgs` |
+| POST | `/api/v1/admin/orgs/:id/verification` |
+| GET | `/api/v1/admin/outbox` |
+| GET | `/api/v1/admin/overview` |
+| GET | `/api/v1/admin/reports` |
+| POST | `/api/v1/admin/reports/:id/resolve` |
+| GET | `/api/v1/admin/users` |
+| PATCH | `/api/v1/admin/users/:id` |
+
+## admin-graph
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/admin/capabilities` |
+| GET | `/api/v1/admin/cities` |
+| POST | `/api/v1/admin/cities/:slug/launch-status` |
+| GET | `/api/v1/admin/corrections` |
+| POST | `/api/v1/admin/corrections/:id/resolve` |
+| POST | `/api/v1/admin/graph/edges` |
+| DELETE | `/api/v1/admin/graph/edges/:id` |
+| GET | `/api/v1/admin/places` |
+| POST | `/api/v1/admin/places` |
+| PATCH | `/api/v1/admin/places/:id` |
+| POST | `/api/v1/admin/places/:id/verify` |
