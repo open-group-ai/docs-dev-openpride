@@ -35,6 +35,9 @@
   - Signed-in browser checks of calendar, notifications, event, cities, discover and concierge at 1440 and 390: HTTP 200, 0 console errors, no horizontal scroll.
   - Registry: calendar_feed and web_push available; apple_push and apple_sign_in not_configured; OpenParty writes unavailable; OpenMedia non-health capabilities not_configured.
 
+## Web Push delivery (verified after release)
+- `deploy/qa/push-verify.mjs` subscribed to Mozilla autopush (updates.push.services.mozilla.com) with a fresh P-256 key, registered the subscription with OpenPride and triggered the test push. On dev and production the provider returned 201; the push was received over the autopush WebSocket, decrypted (aes128gcm), then unsubscribed and the account deleted. Automated Chrome refuses push registration, so the browser service-worker display path (`sw.js`) is not exercised by automation.
+
 ## Not verified / open
-- **Web Push delivery to a real browser:** automated Chrome refuses push registration ("permission denied") in headless and headed modes. Needs a manual check in a normal browser: Notifications → enable → Send test.
+- Web Push: the service-worker notification display in a real browser (delivery and encryption are verified).
 - **iOS:** calendar write and the permission-denied alert can't be granted in automated tests. Add-to-plan was verified against the API and in screenshots, not tapped through. iPad screenshots are portrait only.
