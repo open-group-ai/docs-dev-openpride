@@ -174,6 +174,23 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | POST | `/api/v1/plans/:id/leave` |
 | PATCH | `/api/v1/plans/:id/me` |
 
+## captures
+
+Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and `FEATURE_CAPTURE_FETCH`. Links are https only, tracking parameters are stripped, and links carrying secrets or private hosts are refused (`422 private_url`). Captures expire after 14 days; resume links after 30 minutes and only for the issuing account.
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/captures/check` (guest; preview and canonical match, nothing stored, 60 per 10 min per IP) |
+| POST | `/api/v1/captures` `{url, surface: web\|ios\|android\|chrome\|share_target\|concierge}` |
+| GET | `/api/v1/captures` |
+| GET | `/api/v1/captures/:id` (410 `expired`) |
+| PATCH | `/api/v1/captures/:id` `{revision, title?, starts_at?, ends_at?, timezone?, venue?, notes?}` (409 `stale` with the newer capture, 409 `not_editable`) |
+| DELETE | `/api/v1/captures/:id` |
+| POST | `/api/v1/captures/:id/handoff` → `{token, url, expires_at}` (a new token revokes the old one) |
+| DELETE | `/api/v1/captures/:id/handoff` |
+| GET | `/api/v1/captures/resume/:token` (another account: 404) |
+| POST | `/api/v1/captures/:id/confirm` `{revision, idempotencyKey, planId \| newPlanTitle}` → `{receipt}`; same key replays, another key gets 409 `already_confirmed` with the receipt |
+
 ## concierge
 
 | Method | Path |
