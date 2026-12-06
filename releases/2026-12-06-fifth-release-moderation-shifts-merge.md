@@ -185,3 +185,14 @@ These are unchanged by this release: the iOS App Store submission (through Boss)
   - Team invitations with real data, since a new account has none;
   - the report sheet's picker;
   - a manual VoiceOver pass and a launch measurement on a real device.
+
+## iOS OP-IOS-011 follow-ups (`openpride-ios` develop `54bcddd` + `cade86c`)
+- **Bug fixed:** iOS Notifications showed "Something went wrong" for every member who had a notification. The API sends the notification `id` as a number (`int8` is parsed as a number in `db.ts`), but the app decoded it as a string. It now accepts both, with a unit test. The bug was found when a real invitation notification reached a test account.
+- **Team invitation with real data:** a synthetic inviter, created from the test process on dev, sets up a labelled org and invites the app user.
+  - The resulting `org.invited` notification is checked and audited in Notifications.
+  - The Team invitations section itself requires a verified email, which an `.invalid` test address can't get. With no backdoor allowed, that section is not audited with data.
+  - The API has no org deletion, so the 4 labelled QA orgs were removed on the server. Dev now has 0 QA users and 0 QA orgs.
+- **Report sheet:** the reasons are labelled rows instead of a picker with a hidden label.
+- **Profile:** the audit now waits for a stable layout, and any finding without an element attaches a screenshot and the accessibility tree. The intermittent finding did not recur in 12 audits.
+- **Welcome:** the "Text clipped" finding is still unlocated. Two candidate fixes were tried and reverted; it stays a narrow expected failure.
+- **Final full run (xcresult):** 84 tests, 83 passed, 0 failed, 0 skipped, 1 expected failure.
