@@ -99,3 +99,27 @@ These are unchanged by this release: the iOS App Store submission (through Boss)
   - Signed-in member, organizer and admin pages on dev: 15 pages, 60 runs, using a labelled synthetic internal account, org and event, deleted afterwards.
   - Production public pages, including a real event detail page: 40 runs, 0 violations.
 - **One finding:** `scrollable-region-focusable` on the admin audit table at 390 px. Fixed: horizontally scrollable tables (admin tables, event attendees) and the import preview list are now keyboard-focusable, labelled regions that use the global focus ring. Re-audit on dev: 60/60 clean.
+
+## Follow-up release: moderation review deadlines (PR open-group-ai/openpride#9 → main `c3f7768`)
+- Migration `0012_moderation_sla.sql` (additive): `reports.escalated_at` and a partial index on open reports.
+- **What changes:**
+  - Each open report now has a review deadline set by its priority: 4 hours for priority 1, 24 hours for priority 2, and 72 hours for anything lower.
+  - The Moderation › Open tab lists overdue reports first, shows "due in …" and "overdue (… ago)" badges, and explains the policy in one line. The admin overview counts overdue reports.
+  - The new `moderation_sla` worker job runs every 30 minutes. It notifies human moderators and admins once per overdue report, never AI or QA accounts.
+- **Verification:**
+  - `moderation-shifts.db.test.ts` 5/5, including a new deadline and escalation test. Both typechecks pass.
+  - Dev API and browser check, using a labelled synthetic moderator and reports that were deleted afterwards:
+    - overdue-first ordering, `due_at` and the overview counter are correct;
+    - pages checked at 1440 and 390 with no horizontal scroll;
+    - axe is clean.
+  - The PT and ES due-label wording was improved after the review.
+  - Production: the admin endpoints return 401 unauthenticated, guest checks pass (14/14), `moderation_sla` reports `job_ok` (0 escalated), and there are 0 QA or AI accounts.
+
+## iOS member parity (OP-IOS-010, `openpride-ios` develop `f0bd3e9` + `1daab4d`)
+- **What's new in the app:**
+  - Event detail shows the stale notice, "Also listed by" and the shift cap or overlap note, plus volunteer Sign up and Leave buttons. API errors (`overlap`, `shift_cap`, `closed`, `full`) appear as plain-language messages.
+  - My Life has a Team invitations section (accept or decline) and text for the four new notification kinds.
+  - A new Blocked and muted screen offers per-kind unblock. Its empty state links to Safety and rules, as on the web.
+- **Verification:**
+  - `xcodebuild build test` on mac128 (Xcode 27.2, iPhone 18 Pro simulator): 53/53 tests pass, with 6 new decoding and API-client tests.
+  - Not yet exercised against the live API in the simulator with a signed-in account, and not in a distributed build: App Store distribution is still blocked externally (Boss).
