@@ -123,3 +123,30 @@ These are unchanged by this release: the iOS App Store submission (through Boss)
 - **Verification:**
   - `xcodebuild build test` on mac128 (Xcode 27.2, iPhone 18 Pro simulator): 53/53 tests pass, with 6 new decoding and API-client tests.
   - Not yet exercised against the live API in the simulator with a signed-in account, and not in a distributed build: App Store distribution is still blocked externally (Boss).
+
+## iOS activation, poster intake and accessibility (OP-IOS-009, `openpride-ios` develop `447c256` + `70b153e`)
+- **Activation (`447c256`):**
+  - The optional welcome sheet appears once after sign-in. Skip is always available, and it asks for no sensitive identity data.
+  - City and category follows, with a "What I follow" screen.
+  - A "For you" section on Home explains each pick: an organization you follow, your city, a topic, or accessibility.
+- **Poster intake (`447c256`):**
+  - Organizers pick a photo or PDF. Images are re-encoded on the device, which strips EXIF and GPS, and the upload uses a generic file name.
+  - The app shows the draft fields with their evidence quotes and marks fields to check.
+  - The organizer copies the draft and continues in Organizer Studio on the web. Nothing is created or published from iOS.
+- **Accessibility (`70b153e`):**
+  - A new UI-test target runs `performAccessibilityAudit()` on 9 signed-out screens, at default size and at Accessibility XL text, plus a Dynamic Type scaling test.
+  - Fixes:
+    - 44 pt hit targets for the legal links and segmented controls;
+    - contrast fixes for the disabled button and section headers;
+    - decorative badge icons hidden from VoiceOver;
+    - clipping fixes at large text sizes.
+  - Every remaining filter is narrow and has a comment explaining it (system bars, deliberate three-line previews).
+- **Launch time:** `XCTApplicationLaunchMetric` average cold launch is 1.80 s on the iPhone 18 Pro simulator.
+- **Verification:**
+  - The xcresult summary shows 82/82 passed and 0 skipped: 62 unit tests and 20 UI tests.
+  - The API shapes the app depends on were checked on dev with a synthetic account, deleted afterwards: onboarding, follows, `forYou` with `why`, org-invites, blocks, and the extract error path.
+- **Not covered yet:** signed-in screens in UI automation (no DEBUG authentication backdoor by design), dark mode, VoiceOver focus order, and a measurement on a real device.
+
+## QA hygiene
+- The recurring dev journey (`deploy/qa/journey-dev.mjs`, `d1f3be2`) now deletes its synthetic accounts in `finally`, so a failed run can no longer leave accounts behind. It is installed on the host, and its dev run passes 30/30 with 0 accounts left.
+- 12 stale synthetic accounts from failed runs on 2026-12-05 were removed from dev. Production has 0.
