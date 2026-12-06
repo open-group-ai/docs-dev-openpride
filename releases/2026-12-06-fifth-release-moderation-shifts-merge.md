@@ -92,3 +92,10 @@ These are unchanged by this release: the iOS App Store submission (through Boss)
   - New `org-invites.db.test.ts` 1/1. `partner`, `citylaunch`, `workflows` and `moderation-shifts` suites pass, as do both typechecks.
   - Dev browser check at 1440 and 390: 22/22, with synthetic accounts deleted afterwards.
   - Production: the new endpoints return 401 unauthenticated, guest checks pass (14/14), and there are 0 invites and 0 QA or AI accounts.
+
+## Follow-up release: accessibility pass (PR open-group-ai/openpride#8 → main `2d09848`)
+- **Audit:** axe-core 4.14 (WCAG 2.1 A/AA plus best practice), injected through Playwright `evaluate` (the site's CSP rightly blocks inline scripts). Every page was checked at 1440 and 390, in light and dark.
+  - Public pages on dev: 10 pages, 40 runs, 0 violations.
+  - Signed-in member, organizer and admin pages on dev: 15 pages, 60 runs, using a labelled synthetic internal account, org and event, deleted afterwards.
+  - Production public pages, including a real event detail page: 40 runs, 0 violations.
+- **One finding:** `scrollable-region-focusable` on the admin audit table at 390 px. Fixed: horizontally scrollable tables (admin tables, event attendees) and the import preview list are now keyboard-focusable, labelled regions that use the global focus ring. Re-audit on dev: 60/60 clean.
