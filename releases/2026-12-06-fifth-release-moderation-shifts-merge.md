@@ -196,3 +196,10 @@ These are unchanged by this release: the iOS App Store submission (through Boss)
 - **Profile:** the audit now waits for a stable layout, and any finding without an element attaches a screenshot and the accessibility tree. The intermittent finding did not recur in 12 audits.
 - **Welcome:** the "Text clipped" finding is still unlocated. Two candidate fixes were tried and reverted; it stays a narrow expected failure.
 - **Final full run (xcresult):** 84 tests, 83 passed, 0 failed, 0 skipped, 1 expected failure.
+
+## iOS OP-IOS-011 audit findings resolved (`openpride-ios` develop `0498e19`)
+- **Welcome:** the City row now shows only the chosen city instead of repeating the section header text, and the privacy note wraps (text plus a hidden icon instead of a `Label`). The unlocated "Text clipped" finding is gone, and Welcome is audited strictly again: no expected failure.
+- **Privacy:** the Export my data and Share rows wrap at accessibility text sizes. They were reported clipped at AX XL.
+- **Profile:** the screenshot captured at the intermittent "Potentially inaccessible text" finding showed a form placeholder drawn under the translucent tab bar. Text under the bar is still drawn but not exposed to accessibility. Such findings with no element are now confirmed with a second element-detection audit and fail only if reported again.
+- **Full suite (xcresult):** 84 tests, 84 passed, 0 failed, 0 skipped, 0 expected failures.
+- **Dev cleanup:** all test accounts were deleted, through the app or the API. The labelled QA orgs were removed server-side, since the API has no org deletion. Dev has 0 QA users and 0 QA orgs.
