@@ -62,3 +62,18 @@ Release: open-group-ai/openpride#86 (feature), #87 (320 px reflow fix), release 
 - **Event detail legacy tags:** the Accessibility row still shows raw tags such as `step_free_unconfirmed`, an issue that predates this release.
 - **Native views:** iOS and Android Before you go views (OP-IOS-016, OP-AND-F01).
 - **Apple guideline 2.1** (OP-IOS-001): needs a physical-device recording of build 202612060001 through the internal TestFlight review group, a Resolution Center reply and corrected App Review Notes.
+
+## Addendum — pass 2 (2026-12-09)
+- **Web** (production `7f0dc1e`, release PR #92): event detail and place access lists no longer show raw machine tags such as `step_free_unconfirmed` (#91). On dev, 2 events and 1 place in EN, PT-PT and ES (9 page checks) showed no raw tokens.
+- **iOS:** [openpride-ios #8](https://github.com/open-group-ai/openpride-ios/pull/8) (develop `34e4f6a`) adds Before you go to event detail.
+  - Simulator results: `OpenPrideTests` 112/112, and `BeforeYouGoUITests` 4/4 in light and dark at default and AX XL text sizes.
+  - Not verified: iPad layout and a physical device.
+- **Android:** [openpride-android #4](https://github.com/open-group-ai/openpride-android/pull/4) (develop `6c3d100`) adds Before you go to the event screen.
+  - Unit tests 33/33.
+  - On the op35 emulator, each row is read by TalkBack as one item, and dark mode at font scale 2.0 shows no truncation.
+  - Host fix: the emulator could not start until the `ubuntu` user was added to the `kvm` group.
+- **App Review:**
+  - The live Notes no longer claim AgendaLX (written through the App Store Connect API and read back).
+  - The reviewer account signs in on production with the `member` role.
+  - The response draft now discloses the Concierge AI assistant.
+  - The physical recording and the Resolution Center reply are still outstanding.
