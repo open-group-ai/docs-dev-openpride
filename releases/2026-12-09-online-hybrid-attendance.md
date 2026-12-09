@@ -85,3 +85,55 @@ Releases: open-group-ai/openpride#104 → release #105 (prod `3b6bd58`), #106 �
 - Batch D: the five-surface QA matrix.
 - Batch E: live proof with a real online session. Production inventory is empty.
 - Unknown `attend` values are ignored, the same as other lenient filters.
+
+## Addendum — pass 2 (2026-12-09, prod `c4c6232`)
+
+Shipped through develop → main:
+- [#110](https://github.com/open-group-ai/openpride/pull/110) online-only geography;
+- [#111](https://github.com/open-group-ai/openpride/pull/111) Concierge;
+- [#112](https://github.com/open-group-ai/openpride/pull/112) Eventbrite;
+- [#113](https://github.com/open-group-ai/openpride/pull/113) withdrawals;
+- [#114](https://github.com/open-group-ai/openpride/pull/114) also-online;
+- [#115](https://github.com/open-group-ai/openpride/pull/115) series options;
+- [#116](https://github.com/open-group-ai/openpride/pull/116) city-list fix;
+- release [#117](https://github.com/open-group-ai/openpride/pull/117).
+
+Migrations 0026–0028 are additive.
+
+- **Online-only events.** City and country are nullable (`events_geo_pair`, `events_online_no_place`). An online-only occurrence always carries its online option and can never have an in-person one. Only clients that send `x-op-geo: optional` see these events, so older venue-assuming clients never receive a null city. JSON-LD uses `VirtualLocation`, and ICS `LOCATION` is "Online".
+- **Concierge.** It reads the mode, an evening hour and "my time" (en, pt, es). The viewer zone is used only for that request and is never echoed back. It makes at most one named relaxation (`any_time` or `any_price`). If "my time" is asked without a zone, it reports `missing: timezone`.
+- **Eventbrite organization connector (batch C).**
+  - Read-only, with continuation pagination (at most 10 pages). An incomplete listing never withdraws events.
+  - Jittered retry. A 401 or 403 pauses the source (`eventbrite_auth_paused`); a 429 honours Retry-After.
+  - Unlisted, invite-only, password-protected and non-public-URL events are counted but never staged. Only `online_event` counts as online evidence.
+  - Capability: **not_configured**. There is no organization-authorized token, so no live import was run.
+- **Withdrawal history.** `event_option_withdrawals` keeps public facts only. Detail returns `withdrawn_options`, and a member's choice reads `withdrawn`, which is different from "never supplied". A re-added option continues its revision.
+- **Also look online.** `alsoOnline=true` on a city search adds events that offer an online option, marked `remote`. On the web this is a separate section, and Back restores the search. Remote cards never show the host's venue as a place to go.
+- **Per-date options.** Options live on each occurrence. `scope: 'future'` applies them to this date and later editable dates in the series, and skips (and reports) dates that don't fit.
+- **Plan privacy evidence.** Two members on one plan choose different options. Neither choice appears in the plan view, plan ICS, public detail or the other member's export. Racing first writes return 200 and 409, leaving one choice.
+- **Link policy parity.**
+  - Chrome MV3: merged in [openpride-chrome-extension#3](https://github.com/open-group-ai/openpride-chrome-extension/pull/3), with 39/39 URL and 9/9 text vectors.
+  - iOS: [openpride-ios#9](https://github.com/open-group-ai/openpride-ios/pull/9) is open and **not compiled**, because there is no Swift toolchain or CI. It needs an Xcode build and test run.
+  - Android: see the Drive log.
+
+### Verification
+- **Tests:** attendance.db 10/10, eventbrite.db 6/6. The imports, agendalx, connectors and unit suites are green, and CI is green on every PR.
+- **Dev journey** (`07f4821`): 16/16 on synthetic accounts, covering online-only gates, withdrawal, also-online, series scope, Concierge "my time", and Eventbrite 422 `provider_not_configured`.
+- **Headless QA matrix:** 18/18 combinations at 320/768/1440 px × light/dark × en/pt-PT/es. Zero serious or critical axe violations, no horizontal overflow, no console errors. Back restores the search.
+- **Bug found and fixed:** the matrix caught a Discover crash. A null-city group in `/api/v1/cities` broke the page, and #116 fixed it before prod.
+- **Cleanup:** synthetic dev data removed (0/0/0).
+- **Prod** (read-only):
+  - migrations 0026–0028 are applied and the DB is OK;
+  - the city list has no null rows;
+  - `alsoOnline` returns an honest empty result with `remote` flags;
+  - anonymous options and Eventbrite writes return 401;
+  - `/discover` returns 200.
+- **Browser:** headless Playwright again (same reason as pass 1). Production inventory is still empty.
+
+### Still open
+- Eventbrite live proof needs an organization-authorized token.
+- The iOS link policy needs an Xcode build.
+- The native iOS and Android attendance panel and private choice are not built.
+- Batch E live proof needs a real online session.
+- The importer does not yet withdraw an option when a provider drops `online_event`.
+- Saved items and plans may still hand an online-only event to an older native client.
