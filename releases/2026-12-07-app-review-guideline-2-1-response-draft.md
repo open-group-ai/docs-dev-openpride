@@ -62,7 +62,8 @@ Start from the device home screen. Use chapters. Hide notifications and never sh
    - Event and venue links open in the browser (Safari View Controller). Calendar export uses EventKit on the device, and maps use Apple MapKit.
    - News headlines and short excerpts come from 16 public RSS feeds published by their sources, each linked back to the source. Some news summaries are generated server-side by the developer's inference gateway; no user data is sent.
    - RSVP links may open the OpenParty website (app.openparty.run).
-   - The build has no push notifications, Sign in with Apple, payments or AI chat.
+   - Pride Concierge is a text assistant in the app (Concierge tab). Messages go to the OpenPride API, which calls the shared Open Group inference gateway (a dedicated OpenPride project; member calls are capped per user per day). Concierge can suggest workflows, but actions need sign-in and an explicit confirmation step with a receipt; nothing is booked or RSVP'd automatically. Signed-out users see a note that actions need an account.
+   - The build has no push notifications, Sign in with Apple or payments.
 5. **Restrictions:**
    - The app is free, with base territory Portugal.
    - Languages: English, Portuguese (Portugal) and Spanish.
@@ -70,8 +71,16 @@ Start from the device home screen. Use chapters. Hide notifications and never sh
    - Server-side feature flags can disable capture and AI features. There is no region-gated functionality.
 6. **Content rights:**
    - News items show the headline and the short excerpt from each publisher's public RSS feed, attributed and linked to the original article.
-   - Event data from Agenda Cultural de Lisboa (Município de Lisboa) is published under CC BY 4.0 on dados.gov.pt, and is attributed, once that source is active.
    - No regulated content, and no licensed media, music or video.
 7. **In-app purchases:** the app is free and has no in-app purchases or subscriptions; App Store Connect shows 0 IAPs and 0 subscription groups. Any event tickets are sold by third-party organizers on their own websites, outside the app.
 
-Before sending, verify every bracketed value and each answer against the selected build. Remove the Agenda Cultural sentence from answers 4 and 6 if the source is still inactive in production.
+Before sending, verify every bracketed value and each answer against the selected build.
+
+## Correction log
+
+- **2026-12-09 (OP-EVO-2026-12-09-01 pass 2):**
+  - Answer 4 no longer claims the build has no AI chat. Candidate source `cade86c` (`ConciergeScreen.swift`) has a free-text Concierge composer, and the production capability registry reports `inference.concierge` as available through the shared Open Group inference gateway. Re-verify guest and member behaviour on the physical device before sending.
+  - The Agenda Cultural de Lisboa sentence is removed from answer 6. The source is not active and production serves 0 events.
+  - The same sentence was removed from the live App Review Notes through the App Store Connect API and read back. The Notes now cover guest browsing, the member account (sign-in and My Life) and the absence of organization or admin privileges.
+  - Reviewer account login verified on production: `POST /api/v1/auth/login` returned 200 with role `member` only.
+  - Still blocked: the physical-device recording (no paired iPhone or iPad on any reachable host; mac128 CoreDevice was restarted and lists no physical devices) and the single Resolution Center reply.
