@@ -165,3 +165,14 @@ Migrations 0026–0028 are additive.
 - **Eventbrite live proof:** no organisation-authorized token. Nothing among the service account's 2,120 vault items matches.
 - **Batch E live proof:** needs real inventory and a consented pilot.
 - **Native release builds:** not done. The new native screens have not been checked by hand on a device (VoiceOver/TalkBack, Dynamic Type) against a live hybrid event.
+
+## Pass 4 addendum: measurements and native accessibility
+- **Prod lab measurements** (`634e60a`, median of 5 loads, mobile throttled):
+  - Home on mobile: LCP 2.12 s, CLS 0.028.
+  - Discover (online) on mobile: LCP 2.41 s, CLS 0.002.
+  - Discover on desktop: LCP 1.08 s.
+  - Search p95: 315 ms (n=40, 0 errors).
+  - These are lab numbers on an empty inventory, not field data.
+- **Android** ([openpride-android#7](https://github.com/open-group-ai/openpride-android/pull/7)): Accessibility Test Framework 4.1.1 reports 0 errors and 0 warnings on the Ways to attend panel and the event screen, at font scale 1.0 and 2.0 (API 35 emulator, dev hybrid event, signed in). The choice rows act as radio buttons and are 48 dp tall.
+- **iOS** ([openpride-ios#11](https://github.com/open-group-ai/openpride-ios/pull/11)): the `performAccessibilityAudit` XCUITest passes at default size and AX XXXL, signed out and signed in. The only exclusion is clipping of the system navigation-bar title. One fix: the choice list's accessibility identifier was copied onto its children.
+- **Still open:** VoiceOver and TalkBack passes by a person on a device, native dark-mode contrast, the Eventbrite token, the live pilot and store releases.
