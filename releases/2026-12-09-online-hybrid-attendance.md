@@ -137,3 +137,31 @@ Migrations 0026–0028 are additive.
 - Batch E live proof needs a real online session.
 - The importer does not yet withdraw an option when a provider drops `online_event`.
 - Saved items and plans may still hand an online-only event to an older native client.
+
+## Pass 3 addendum (prod `634e60a`)
+
+### Shipped
+- **Importer withdrawal** ([openpride#119](https://github.com/open-group-ai/openpride/pull/119), release [#120](https://github.com/open-group-ai/openpride/pull/120)):
+  - When a provider explicitly stops offering a mode (Eventbrite `online_event: false`, via `Row.deniedModes`), only OpenPride's imported option for it is withdrawn, with history. Members who chose it see "withdrawn". Organizer-entered options are never touched.
+  - An online-only event that gains a venue gets the source city back, as required by the `events_online_no_place` constraint.
+  - Rolling back the batch restores both the option and the online-only place.
+- **Discover:** a compact format control (Any / In person / Online / Hybrid radio group) sits directly after the dates. It replaces the select.
+- **Tests** ([openpride#121](https://github.com/open-group-ai/openpride/pull/121)):
+  - migrations 0025–0028 replayed twice leave the data unchanged;
+  - a private event refuses a choice and hides its detail;
+  - account deletion removes the private choice.
+- **Native parity:**
+  - Android: [openpride-android#6](https://github.com/open-group-ai/openpride-android/pull/6) adds the Ways to attend panel and private choice, with 25 focused JVM tests; unit CI green.
+  - iOS: [openpride-ios#9](https://github.com/open-group-ai/openpride-ios/pull/9) (link policy, 118/118 unit tests) and [#10](https://github.com/open-group-ai/openpride-ios/pull/10) (Ways to attend and private choice, 137/137) were built and tested on mac128 with Xcode 27.2 on an iPhone 18 Pro simulator.
+  - Both native apps send `x-op-geo: optional`.
+- **Old-client audit:** event `city` is optional in both the iOS and Android models. Only the city list requires it, and it excludes null since #116. Online-only saved items and plans therefore decode safely on older builds.
+
+### Verification
+- **API tests:** eventbrite/imports/agendalx/attendance 27/27, and attendance 11/11. CI green on every PR.
+- **Dev** (`6425c60`): journey 16/16 and UI matrix 18/18. The matrix now also checks the format control: its placement after the dates, keyboard arrow selection, reset to Any, axe and overflow.
+- **Prod** (`634e60a`): health OK. The Discover bundle contains the format control, and keyboard selection sets `attend=online`. Anonymous Eventbrite import returns 401.
+
+### Still open
+- **Eventbrite live proof:** no organisation-authorized token. Nothing among the service account's 2,120 vault items matches.
+- **Batch E live proof:** needs real inventory and a consented pilot.
+- **Native release builds:** not done. The new native screens have not been checked by hand on a device (VoiceOver/TalkBack, Dynamic Type) against a live hybrid event.
