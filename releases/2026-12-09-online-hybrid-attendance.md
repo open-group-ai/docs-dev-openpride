@@ -176,3 +176,9 @@ Migrations 0026–0028 are additive.
 - **Android** ([openpride-android#7](https://github.com/open-group-ai/openpride-android/pull/7)): Accessibility Test Framework 4.1.1 reports 0 errors and 0 warnings on the Ways to attend panel and the event screen, at font scale 1.0 and 2.0 (API 35 emulator, dev hybrid event, signed in). The choice rows act as radio buttons and are 48 dp tall.
 - **iOS** ([openpride-ios#11](https://github.com/open-group-ai/openpride-ios/pull/11)): the `performAccessibilityAudit` XCUITest passes at default size and AX XXXL, signed out and signed in. The only exclusion is clipping of the system navigation-bar title. One fix: the choice list's accessibility identifier was copied onto its children.
 - **Still open:** VoiceOver and TalkBack passes by a person on a device, native dark-mode contrast, the Eventbrite token, the live pilot and store releases.
+
+## Pass 5 addendum: native dark mode and option states
+- **Android** ([openpride-android#8](https://github.com/open-group-ai/openpride-android/pull/8)): dark mode, the withdrawn notice and the changed-option notice are covered by instrumented tests. The lowest contrast measured from screenshots is 6.6:1. The top-bar title now wraps to 2 lines, and from font scale 1.5 the bottom bar shows icons only.
+- **iOS** ([openpride-ios#12](https://github.com/open-group-ai/openpride-ios/pull/12)): the accessibility audit passes in light and dark, at default size and AX XXXL, for the panel, the withdrawn state and the changed-option state. Contrast measured 5.9–21:1. The pt-PT label is now "Penso ir em pessoa", so it no longer breaks mid-word at AX XXXL.
+- **Copy parity:** web and Android pt-PT still say "Penso ir presencialmente". Align them in the next change to either.
+- **Still open:** VoiceOver and TalkBack passes by a person on a device, the Eventbrite token, the live pilot and store releases.
