@@ -1,80 +1,39 @@
-# App Review Guideline 2.1 response package (draft, not sent)
+# OpenPride · Guideline 2.1 response package
 
-Task OP-EVO-2026-12-07-02, section 2. Prepared 2026-12-07 from read-only App Store Connect API calls and production probes. Nothing has been sent to Apple. The App Review Notes have not been changed.
+**Working draft · 10 December 2026 · Pending physical QA and recording.** This file is public. Keep credentials, footage, account identifiers, private links and supporting rights documents in restricted review channels. The owner of OP-EVO-2026-12-07-02 coordinates one response. Read the [Apple thread](https://appstoreconnect.apple.com/apps/6843588720/appstore/reviewsubmissions/details/9bd085e2-b658-4928-9337-a9b94ac1e2a9) before editing or replying. Check for any later messages or prior delivery.
 
-## Release candidate (verified 2026-12-07, ASC API)
+## Current evidence
 
-| Item | Value |
-| --- | --- |
-| App | OpenPride, Apple ID 6843588720, bundle `run.openpride.app` |
-| Version | 1.0.0, `appStoreState` = `REJECTED`, release type `MANUAL` |
-| Review submission | `9bd085e2-b658-4928-9337-a9b94ac1e2a9`, submitted 2026-12-06T08:08:20Z, state `UNRESOLVED_ISSUES`; item state `REJECTED` |
-| Attached build | `202612060001`, `VALID`, uploaded 2026-12-05T23:28 PST, from openpride-ios `cade86c` (before link capture) |
-| Price | Manual price schedule, base territory Portugal (EUR), price point `10000` (free) |
-| In-app purchases | 0 IAP (v2), 0 subscription groups |
-| Content rights | `USES_THIRD_PARTY_CONTENT` |
-| Age rating | 17+ |
-| URLs | Support `https://openpride.run/support`, privacy `https://openpride.run/privacy`, marketing `https://openpride.run`. All return 200. |
-| Reviewer account | `demoAccountRequired` = true. Sign-in to production verified 2026-12-07 through the API (200); role `member` only, no organization or admin rights. |
-| Territory availability | Not readable through the API with this key (`appAvailabilityV2` returns 404). Check it in App Store Connect → Pricing and Availability. |
+- Apple requested additional information for a new app under Guideline 2.1 on 6 December. It requires physical QA and the same seven answers in the thread and App Review Information Notes. The other general prevention tips in the notice are not additional rejection findings.
+- On 10 December the API returned one unresolved submission for OpenPride, Apple ID 6843588720, bundle `run.openpride.app`. Version 1.0.0 and its item remain rejected. Release is manual. The attached [build 202612060001](https://github.com/open-group-ai/openpride-ios/tree/cade86cbe8bf8276482cddda582e95434abdc599) is valid and unexpired. The sole internal tester is invited. No attachment was listed on the review detail. Its 235-character Notes lack the full answer set. A separate web thread check is still required.
+- The credentials in the reviewer fields matched the vault record. Production login as a member and logout both returned 200. Verify the same credentials through the installed release. Current catalog counts are zero IAPs and zero subscription groups. The content declaration indicates third-party material.
+- Both paired mobile devices appear offline on the reachable Mac. A signed-in physical TestFlight installation and footage remain unverified. A simulator, source checks or signing success cannot supply this evidence.
+- Production returned 0 events, 0 places, 0 organizations, 17 resources and 16 news sources. Four entries in the 30-row news response matched two syndicated headlines flagged by QA. Resolve the editorial exposure, verify publication rights, and make the core journey repeatable before recording. Do not rely on a seeded dev city, activate a provider without rights or present a fictitious event as real.
 
-The Resolution Center thread itself is not exposed by the App Store Connect API. The full Apple message must be read in the App Store Connect web UI.
+## Recording and access checks
 
-## Blocking gaps before a reply can be sent
+1. Reconfirm the current Apple item, latest supported public OS, exact candidate, build number and production backend. Install that candidate through internal TestFlight. Test on physical iPhone and iPad if supported. Record from launch on a physical device. Repeat on a replacement build if selected. Suppress notifications and personal information. Keep passwords hidden.
+2. Show guest discovery with attribution and an actual usable result. Exercise a private plan and a real published event if one exists. Confirm the reviewer can reproduce the chosen route without staff assistance. Show how to access Pride Concierge. Check the distinction between an in-app RSVP and a third-party link.
+3. Use a disposable app-owned account for registration, logout, login, deletion and a rejected subsequent login. Preserve the reviewer account. Before deletion show a contribution, report a controlled second account’s post from its menu, block the author and show the resulting state. Verify report receipt separately. Avoid real community members. Show paid access only if present.
+4. Check playback from a clean reviewer context, note actual times and make the evidence available to Apple in both places. Use a review attachment or permitted access-controlled delivery. Check the Notes reference can be used by Apple. Keep it valid throughout review.
 
-1. **Physical-device recording.**
-   - mac128 has no physical device.
-   - The only physical iPhone paired to an authorized host (mac48) is the owner's personal iPhone 15 Pro Max, listed as `unavailable`.
-   - No iPad is attached anywhere.
-   - The recording needs the device owner or a device custodian. Exact action: install build `202612060001` through TestFlight on a physical iPhone, then record the flow in "Recording plan" below.
-2. **Production inventory is nearly empty.** Production on 2026-12-07 has:
-   - 1 published event, with no city;
-   - 0 places and 0 organizations;
-   - 251 news items from 16 approved public RSS sources;
-   - 17 support resources.
+## Seven answers for the reviewer
 
-   The current App Review Notes say public event data includes the Agenda Cultural de Lisboa dataset, but that source has not been activated in production. The connector is deployed; activation needs a human admin to register the source and record the terms review (see the trusted-local-planning task). Until then the Notes overstate the event content, and Discover will show almost no events. Apple may also apply Guideline 4.2 (minimum functionality). Recommended order: a human admin activates AgendaLX in production and the first import is reviewed, then the video is recorded, then the reply is sent.
-3. **Replying in the Resolution Center** requires the App Store Connect web UI. This runner's browser route to appstoreconnect.apple.com was refused by its permission policy on 2026-12-06. The owner sends the reply, or authorizes a route.
+Complete every bracket in a private working copy after physical testing. Reconcile these statements with the selected binary, current content, region settings and services. Remove the editorial instructions before sending.
 
-## Recording plan (physical iPhone, build 202612060001)
+1. **Recording.** [Provide the accessible recording reference, physical device model, OS, app version, build and actual timestamps for launch, discovery, plan, registration, login, contribution, report, block, deletion and paid access if applicable.]
+2. **Purpose and audience.** OpenPride helps LGBTQ+ people and allies find local activities, community news and support in one place. Readers can check the source of a listing before making a private plan. Members can participate in groups and control who they interact with.
+3. **Review steps.** Browse as a guest from Discover or News. [Give a tested route to current content.] Sign in through My Life with the member account in App Review Information. [Give tested steps for a plan.] Open another member’s post menu to report or block. Under My Life → Privacy, view blocked accounts or enter DELETE to confirm account deletion. Please use a separate newly created account to test deletion. Open Pride Concierge with the sparkles button or from the iPad sidebar. My Life also provides poster or PDF intake for an event draft and a link to web Studio. [Confirm accessible roles, sample file and any role-specific setup in the restricted review fields.]
+4. **Services.** OpenPride operates its API and email-based member authentication. News links back to its publishers. Calendar and maps use Apple frameworks. Concierge accepts typed requests and can propose actions for confirmation. [Name the services actually enabled for chat, news summaries, document extraction, mail and event links. Describe the data sent, permissions and fallback behavior. Verify external registration, sign-in, push and payment features before making any claim.]
+5. **Regions.** The interface supports English, European Portuguese and Spanish. Event availability depends on local sources. [Confirm storefront availability, differences in functionality and actual coverage by region.]
+6. **Rights.** [Identify each relevant third-party source and scope of permission. Supply applicable authorization documents for protected material or regulated services privately. Explain any inapplicable categories. A public feed alone does not prove rights.]
+7. **Purchases.** The reviewed version has no in-app purchases or subscriptions. [Reconfirm price, catalog, entitlements and any third-party event ticket links. If this changed, list products, what each unlocks and how to access them.]
 
-Start from the device home screen. Use chapters. Hide notifications and never show credentials on screen.
+## Evidence and submission
 
-1. **00:00 Launch:** cold launch from the home screen and the guest welcome.
-2. **Discover:** browse as a guest. Open an available event or a news story and show its source attribution.
-3. **Sign in:** use the reviewer account (credentials only in the ASC fields), then save an event to a plan (My Life → Plans) if an event is available.
-4. **Account lifecycle:** with a separate disposable account, create the account, log out, log in, then Privacy → Delete account → confirm. Show that signing in to the deleted account fails. Keep the reviewer account.
-5. **Safety:** with a consented counterparty account, report a contribution (confirmation shown) and block a person (Blocked and muted, list under blocks). Staff receipt of the report is shown outside the video, in admin.
-6. **Absent paths:** no in-app purchases, no paid access, no restore.
+Check [navigation](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/App/RootView.swift), [My Life](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/Features/MyLife/MyLifeScreen.swift), [privacy](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/Features/MyLife/ProfileAndPrivacy.swift), [post actions](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/Features/Community/PostViews.swift), [plan and RSVP](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/Features/Discover/EventDetailScreen.swift), [poster intake](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/Features/Organize/PosterIntakeScreen.swift) and [Concierge](https://github.com/open-group-ai/openpride-ios/blob/cade86cbe8bf8276482cddda582e95434abdc599/ios/App/Sources/Features/Concierge/ConciergeScreen.swift). Recheck labels on device. These paths concern the attached build only.
 
-## Seven answers (fill in the bracketed parts after recording)
-
-1. **Recording:** a screen recording on a physical [model, iOS version] running build 202612060001 is attached. It shows: launch [00:00], Discover and source attribution [..], sign-in and saving to a plan [..], sign-up, logout, login and account deletion [..], report and block [..].
-2. **What the app does:** OpenPride helps LGBTQ+ people and allies find local community events, places, news and support resources, with clear source information, and make private plans with friends. Members can save events to private plans, invite friends by a private link, and report or block other members. The organizer and admin tools are on the web and are not part of this iOS build. The city pilot (Lisbon) has not launched publicly yet, so event coverage is limited.
-3. **How to review** (check every path on the device before sending):
-   - Launch the app and browse Discover and News as a guest.
-   - Sign in with the demo account in the review fields. It is a member account with no admin rights.
-   - Open an event, then use Save to plan. Plans are under My Life.
-   - Report and Block are on member content and profiles. The blocked list is in Settings → Privacy.
-   - Account deletion is in Settings → Privacy → Delete account.
-4. **External services:**
-   - The OpenPride API at openpride.run is operated by the developer. It handles authentication with email and password, and sends email through the developer's own mail relay (no-reply@openpride.run).
-   - Event and venue links open in the browser (Safari View Controller). Calendar export uses EventKit on the device, and maps use Apple MapKit.
-   - News headlines and short excerpts come from 16 public RSS feeds published by their sources, each linked back to the source. Some news summaries are generated server-side by the developer's inference gateway; no user data is sent.
-   - RSVP links may open the OpenParty website (app.openparty.run).
-   - Pride Concierge is a text assistant in the app (Concierge tab). Messages go to the OpenPride API, which calls the shared Open Group inference gateway (a dedicated OpenPride project; member calls are capped per user per day). Concierge can suggest workflows, but actions need sign-in and an explicit confirmation step with a receipt; nothing is booked or RSVP'd automatically. Signed-out users see a note that actions need an account.
-   - The build has no push notifications, Sign in with Apple or payments.
-5. **Restrictions:**
-   - The app is free, with base territory Portugal.
-   - Languages: English, Portuguese (Portugal) and Spanish.
-   - Content is the same in all regions. Local event coverage depends on reviewed sources and is currently limited, because the Lisbon pilot has not launched.
-   - Server-side feature flags can disable capture and AI features. There is no region-gated functionality.
-6. **Content rights:**
-   - News items show the headline and the short excerpt from each publisher's public RSS feed, attributed and linked to the original article.
-   - No regulated content, and no licensed media, music or video.
-7. **In-app purchases:** the app is free and has no in-app purchases or subscriptions; App Store Connect shows 0 IAPs and 0 subscription groups. Any event tickets are sold by third-party organizers on their own websites, outside the app.
-
-Before sending, verify every bracketed value and each answer against the selected build.
+Save the full seven answers in Notes and verify by reading them back. Check the conversation again, then [reply once with evidence](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/reply-to-app-review-messages/). Verify delivery before [resubmitting the corrected item](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues/). Preserve manual release. Record the accepted version, build, timestamp, submission and state. A TestFlight invitation is insufficient.
 
 ## Correction log
 
@@ -84,3 +43,4 @@ Before sending, verify every bracketed value and each answer against the selecte
   - The same sentence was removed from the live App Review Notes through the App Store Connect API and read back. The Notes now cover guest browsing, the member account (sign-in and My Life) and the absence of organization or admin privileges.
   - Reviewer account login verified on production: `POST /api/v1/auth/login` returned 200 with role `member` only.
   - Still blocked: the physical-device recording (no paired iPhone or iPad on any reachable host; mac128 CoreDevice was restarted and lists no physical devices) and the single Resolution Center reply.
+- **2026-12-10.** Rechecked the Apple record and production access. Corrected the Privacy and Concierge paths, native poster intake, account deletion order, inventory and missing evidence. The previous notes about unreachable hosts and AgendaLX predate these checks. The review conversation, physical QA, completed answers, reply and resubmission remain open.
