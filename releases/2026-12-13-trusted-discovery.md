@@ -1,5 +1,11 @@
 # Trusted discovery and private planning · 13 December 2026
 
+## Concierge and gateway recovery at 10:11 UTC
+
+[Production 70bddf8ad702](https://github.com/open-group-ai/openpride/pull/245) includes the [decision controls and inference receipt checks](https://github.com/open-group-ai/openpride/pull/244). CodeQL and both affected checks passed. Verified [CI archive](https://github.com/open-group-ai/openpride/actions/runs/49096054453) ZIP, source tree, relay, installed files and tar SHA-256 `71b508a5d75ba2e78147450af84db9270f7a589cd8dda54da1e7f61883872b1d`. Restore point `20261213101151` includes the database and root-only environment backup for `e0f636519eae`. Both services were active. Readiness showed 35 migrations. No seed or migration ran.
+
+The old loopback port had no listener. The preceding day recorded 218 network failures in news summarization. A bounded synthetic Porto intent request verified the approved remote route and the correct project, tier and constraints. After switching, both running services had the expected endpoint and the worker recorded a successful Haiku 5.5 summary. This verifies provider connectivity. It does not establish a live member request or native acceptance. Eighteen isolated tests, both typechecks and targeted component checks passed. Development routing and keyboard acceptance remain open.
+
 ## Member session recovery at 09:44 UTC
 
 [Release e0f636519eae](https://github.com/open-group-ai/openpride/pull/242) includes [member-bound retries](https://github.com/open-group-ai/openpride/pull/241) and [capture regression coverage](https://github.com/open-group-ai/openpride/pull/240). CodeQL and both affected checks passed. Verified the [CI ZIP](https://github.com/open-group-ai/openpride/actions/runs/49093533630), merged tree, archive digest `64f406ef0201cfd35cfe2fb8695d1de773ef2430ac2b013209abbb6d06a96a2b`, relay and installed files. The release owner verified backup `20261213094408` before activation. Rollback points to `1e765a7355c3`. No seed or migration ran. Both units were active and readiness returned the new revision with 35 migrations.

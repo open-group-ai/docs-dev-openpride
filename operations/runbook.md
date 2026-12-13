@@ -10,6 +10,14 @@ Production runs on the pinned non-adult host `prod-n-r`. Confirm inventory, host
 
 Secrets live only in the env files (root:<app user> 0640) and `/etc/grupo-open/<app>/in-apps-inference.token`; never commit or print them.
 
+## Funded inference
+
+On `prod-n-r`, use the [shared HTTPS endpoint](https://github.com/open-group-ai/grow-ops/blob/develop/IN-APPS-INFERENCE-CONTRACT.md) at `https://nsvx.com/internal/inference/route` with the OpenPride production identity. Loopback port 8600 requires a local gateway and has no listener on this host. Keep development credentials and user-authorized provider connections separate.
+
+For each request the [client](https://github.com/open-group-ai/openpride/pull/244) generates an opaque request reference. It checks the returned app project, request reference, policy version, verification status, tier, provider, model, effort and usage before using any text. A failed check records `invalid_receipt` and triggers the local fallback. Model choice and tier limits belong to the [central service](https://github.com/open-group-ai/nsvx-bot/blob/7e2b0517c/clone/backend/clone/inference/in_apps.py).
+
+After a move, verify the approved endpoint in the API and worker without logging environment values. Check aggregate successes and failure categories by purpose in `ai_usage`. Readiness alone cannot establish inference availability. Preserve the previous environment in a root-only backup and restore it with the previous release on rollback.
+
 ## Deploy
 1. Merge the feature PR to `develop`, then open the release PR to `main`. Require the self-hosted affected check, protected checks and one release owner. Record the head SHA and CI run attempt.
 2. Verify the GitHub artifact ZIP digest, extract it, run `sha256sum -c openpride.sha256` and compare the tar digest with the CI log. Require the embedded `source-tree` to equal the merged main tree. Stop on any mismatch. Stage the same sealed archive by digest on `release-eu-01` and verify again on the target.
