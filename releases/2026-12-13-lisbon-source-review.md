@@ -24,3 +24,14 @@ The [Teatros catalog](https://dados.gov.pt/pt/datasets/teatros/) lists CC0 and a
 4. Make the source organizer easy to find, as in [Eventbrite’s contact and follow flow](https://www.eventbrite.com/help/en-us/articles/783059/). Measure returns after a consented update and keep unsubscribe available.
 
 No production counter rows for compare, shortlist display, shortlist saves or practical source opens were present in the prior 30 days. A save and a completed plan are distinct outcomes. No conversion rate, retention estimate or target is established.
+
+## Production receipts
+
+| Release | Revision and CI | Restore point | Archive SHA-256 |
+| --- | --- | --- | --- |
+| [#259](https://github.com/open-group-ai/openpride/pull/259) | [`7f8476d95372`](https://github.com/open-group-ai/openpride/actions/runs/49132180617) | `20261213171454` | `7859e1be00af350d6815a258260ca773c1648231139810c60f5f54ca70a77b32` |
+| [#261](https://github.com/open-group-ai/openpride/pull/261) | [`d9c31f2661f4`](https://github.com/open-group-ai/openpride/actions/runs/49139224138) | `20261213184748` | `c6ad5f8bac2a43a9bd3b39577aed43ef621259c65dc3578bb61734bedbe35f1e` |
+
+The API and worker remained active with 35 migrations. Each archive matched the CI source tree and relay digest. No seed or schema changes were applied.
+
+Ten focused import and practical evidence checks covered incomplete responses, request limits, calendar bounds and organizer corrections. The [shortlist update](https://github.com/open-group-ai/openpride/pull/260) applies publication status, city, event-local dates and exclusions before limiting candidates. Editing a requirement clears the previous results. Five database checks and an isolated out-of-order component check passed. API and web typechecks passed for both releases. These checks do not establish physical device behavior or a live provider grant.
