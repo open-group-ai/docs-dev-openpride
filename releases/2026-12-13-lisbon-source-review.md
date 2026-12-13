@@ -37,3 +37,13 @@ No production counter rows for compare, shortlist display, shortlist saves or pr
 The API and worker remained active with 35 migrations. Each archive matched the CI source tree and relay digest. No seed or schema changes were applied.
 
 Ten focused import and practical evidence checks covered incomplete responses, request limits, calendar bounds and organizer corrections. The [shortlist update](https://github.com/open-group-ai/openpride/pull/260) applies publication status, city, event-local dates and exclusions before limiting candidates. Editing a requirement clears the previous results. Five database checks and an isolated out-of-order component check passed. API and web typechecks passed for both releases. These checks do not establish physical device behavior or a live provider grant.
+
+## Event concentration
+
+| Release | Revision and CI | Restore point | Archive SHA-256 |
+| --- | --- | --- | --- |
+| [#269](https://github.com/open-group-ai/openpride/pull/269) | [`2e177eb691ec`](https://github.com/open-group-ai/openpride/actions/runs/49156629115) | `20261213200324` | `5a6a60e437a7ecf962a5f5a0f9362a860654e297c856bb5f6686a569fbdb20f3` |
+
+[Launch review](https://github.com/open-group-ai/openpride/pull/268) now reports distinct linked series and organizers for the same published, public, non-demo dates in the next 30 days. A missing link contributes no identity. Use these counts to spot repeated programming from one source. They do not change the launch criteria. Seven isolated tests passed, including eight dates with one series and two organizers. Both typechecks passed.
+
+At revision `2e177eb691ec`, a read-only recount returned zero dates, series and organizers in both Lisbon and Porto. Keep the sample day plan unpublished until approved inventory exists. Visitors can still reach support resources directly from the empty homepage.
