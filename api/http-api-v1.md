@@ -274,3 +274,9 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 Each authenticated Concierge turn has its own run ID. Continuing an unanswered proposal cancels that proposal. Pass the new ID to `POST /api/v1/concierge/:runId/confirm` with the selected action indexes. Identical retries replay the stored receipt. A different selection cannot reuse that receipt. Review again after HTTP 409 `proposal_changed` when a source changes, is withdrawn or the 30-minute window expires.
 
 For a matched capture, echo the revision included in the preview. HTTP 409 `stale` supplies a refreshed preview. Do not auto-confirm it. Cancelled sources cannot be added. Re-adding the same occurrence through `POST /api/v1/plans/:id/items` returns the existing item ID with HTTP 200. A newly created item returns 201.
+
+## Private search retries and AI allowance
+
+For `POST /api/v1/me/saved-searches` send one optional UUID in `Idempotency-Key` per confirmed action. Reuse it with the same body after a transport failure. Creation returns 201. An identical retry returns 200 with the current search. A changed body returns 409 and a deleted search returns 410 while the receipt exists. A malformed key returns 400. Rate limits still apply. The worker removes receipts older than 48 hours. After that window re-read the member's searches before seeking new confirmation.
+
+Authenticated `GET /api/v1/me/ai-usage` returns private, uncached `used`, `limit`, `remaining` and `windowHours` (24). Counts exclude local refusals. Available calls do not guarantee a configured provider or override shared limits.
