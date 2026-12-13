@@ -116,6 +116,7 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | PUT | `/api/v1/organize/events/:id` |
 | POST | `/api/v1/organize/events/:id/announce` |
 | POST | `/api/v1/organize/events/:id/cancel` |
+| POST | `/api/v1/organize/events/:id/publication-review` |
 | POST | `/api/v1/organize/events/:id/publish` |
 | POST | `/api/v1/organize/events/:id/roles` |
 | POST | `/api/v1/organize/events/:id/social` |
@@ -279,4 +280,26 @@ For a matched capture, echo the revision included in the preview. HTTP 409 `stal
 
 For `POST /api/v1/me/saved-searches` send one optional UUID in `Idempotency-Key` per confirmed action. Reuse it with the same body after a transport failure. Creation returns 201. An identical retry returns 200 with the current search. A changed body returns 409 and a deleted search returns 410 while the receipt exists. A malformed key returns 400. Rate limits still apply. The worker removes receipts older than 48 hours. After that window re-read the member's searches before seeking new confirmation.
 
+Use `GET /api/v1/me/saved-searches` to read the account's current searches. A result includes `id`, `status`, `revision`, `alerts`, `scope`, `expires_at`, `created_at` and a current match count. The scope covers city, category, attendance, a rolling window and either free-only or a price cap. Sending the search text, personal filters or exact dates as additional fields fails validation.
+
+`PATCH /api/v1/me/saved-searches/:id` accepts an optional positive `revision`. Pass the last reviewed revision when editing. Scope edits advance it. Pause and expiry changes leave it unchanged. Omitted fields are preserved under the row lock. Explicit nulls clear optional fields. A stale edit returns 409 `search_changed` and a missing or foreign search returns 404. Use `DELETE` on the same path to stop and remove a search.
+
+`GET /api/v1/me/saved-searches/:id/matches?revision=2&offset=0` rechecks ownership, expiry, the stored time window, publish state, public visibility, stale flags and current blocks or mutes. Paused and silent searches can be opened manually. The response has `Cache-Control: no-store`, the current `search`, up to 20 public `events` with attendance options and a nullable `nextOffset`. Offset and revision are optional. Use the returned offset for the next page. A missing or foreign search returns 404, a changed revision returns 409, and expiry returns 410. Invalid query fields return 400. Never widen the search or replay cached results on an error.
+
+The worker locks each active search before evaluating candidate publications. It skips suspended accounts and locked rows, scans in pages of 200 and considers at most 50 eligible events per search per run. A followed series suppresses overlapping notifications. New `saved_search.match` notifications contain only `searchId` and `count` and are in-app only. Read the matches endpoint on open. Legacy inbox responses strip historical titles and event IDs from this kind. No new MCP operations or scopes were added.
+
 Authenticated `GET /api/v1/me/ai-usage` returns private, uncached `used`, `limit`, `remaining` and `windowHours` (24). Counts exclude local refusals. Available calls do not guarantee a configured provider or override shared limits.
+
+## Organizer publication
+
+The first-party web editor posts an empty object to `/api/v1/organize/events/:id/publication-review` for a saved organizer draft. The response contains `event`, `options`, approved current `facts`, up to five `candidates`, an opaque `review` and `expiresAt`. Keep the token in memory and out of URLs and logs. Review creation has a per-user limit of 120 per hour. Source text and links are presented for permission review. The app cannot certify ownership.
+
+Only after explicit confirmation, POST `{"review":"<opaque value>","rightsConfirmed":true}` to `/api/v1/organize/events/:id/publish`. The token belongs to one editor and draft. The server rechecks membership and email eligibility, public links, source, options, approved facts and duplicate candidates under transaction locks. A missing confirmation returns 400, an unauthorized review or unavailable draft returns 404, and a changed or expired snapshot returns 409. Refresh and review again. Historical invalid URLs require correction. The first-party editor must refresh after deployment if it still attempts an empty publish request.
+
+The review lasts 15 minutes. Retrying an accepted review during receipt retention reports the currently published event with `replayed` set to true. Replaying after cancellation cannot publish again. The audit records the editor, event, reviewed revision, digest, permission confirmation and candidate count without copying draft text, addresses, review tokens or source URLs. The existing two-day cleanup covers the opaque receipts. This route does not authorize provider imports, agent writes or publication of social drafts.
+
+## Development demo access
+
+`GET /api/v1/auth/methods` reports `demo` only for an available shared member in a designated development or test database. The corresponding `POST /api/v1/auth/demo` accepts no role selection. Suspended, staff, organization and group leadership accounts are ineligible. Ordinary signup cannot claim the reserved demo domain. Existing access is rechecked for the reserved member. One-click entry is absent in production.
+
+The [role and vault reference](https://github.com/open-group-ai/openpride/blob/develop/Demo%20Credentials.md) describes the operator-only seed. Role passwords belong in the development vault. Never return them through the API. Treat shared activity as visible to other testers.
