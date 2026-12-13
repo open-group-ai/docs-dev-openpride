@@ -1,5 +1,11 @@
 # Trusted discovery and private planning · 13 December 2026
 
+## Member session recovery at 09:44 UTC
+
+[Release e0f636519eae](https://github.com/open-group-ai/openpride/pull/242) includes [member-bound retries](https://github.com/open-group-ai/openpride/pull/241) and [capture regression coverage](https://github.com/open-group-ai/openpride/pull/240). CodeQL and both affected checks passed. Verified the [CI ZIP](https://github.com/open-group-ai/openpride/actions/runs/49093533630), merged tree, archive digest `64f406ef0201cfd35cfe2fb8695d1de773ef2430ac2b013209abbb6d06a96a2b`, relay and installed files. The release owner verified backup `20261213094408` before activation. Rollback points to `1e765a7355c3`. No seed or migration ran. Both units were active and readiness returned the new revision with 35 migrations.
+
+Sixteen focused capture and policy checks passed. Ten focused checks covered session refresh, rate limits and private receipts. Two additional scripted client checks covered a path change and cancellation. These checks used isolated data. Development routing and visual acceptance remain open.
+
 ## Private discovery and series updates at 08:44 UTC
 
 [Release 1e765a7355c3](https://github.com/open-group-ai/openpride/pull/234) promoted develop `a495d75` after both affected checks and CodeQL passed. The [CI archive](https://github.com/open-group-ai/openpride/actions/runs/49088210802) matched the GitHub ZIP digest, merged tree and relay copy. The tar SHA-256 was `cb919b2d98bbb62ff6ac0711358e9ef2944300bcef4f8143591357019adb6840`. The production files matched the archive. Both services were active and public readiness returned the expected revision and 35 migrations.
