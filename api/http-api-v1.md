@@ -6,6 +6,7 @@ Generated from `openpride/apps/api/src/routes/*.ts` on 2026-12-05 (167 routes, r
 
 - JSON over HTTPS; base path `/api/v1`. Responses on `/api/*` carry `Cache-Control: no-store`.
 - Session: `__Host-op_session` cookie (HttpOnly, Secure, SameSite=Lax). State-changing requests require the `X-CSRF-Token` header (value returned by `GET /api/v1/me` / auth responses) and a same-origin `Origin`.
+- The [web client](https://github.com/open-group-ai/openpride/pull/241) retries a rejected write once only on an explicit HTTP 403 `csrf` response. It refreshes `GET /api/v1/me` without caching and requires a new token for the same member in the original login. The retry preserves the request body and idempotency key. Changing accounts, signing out or cancelling stops the replay. A temporary refresh failure leaves the original error visible and does not sign the member out.
 - Errors: `{ "error": "<code>" }` with 4xx codes; 5xx return `server_error` only (details logged server-side, never returned).
 - Admin routes require the `admin` role (moderation routes accept `moderator`). Every admin mutation writes an `audit_log` row.
 - Agent actions (`/concierge`) are *proposed* first; nothing executes until `POST /concierge/:runId/confirm`, which re-checks authorization, executes, reads back state and stores a receipt.
