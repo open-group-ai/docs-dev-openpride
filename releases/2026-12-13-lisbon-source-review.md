@@ -1,6 +1,8 @@
 # Lisbon source review · 13 December 2026
 
-The public pilot remains closed. Production had no upcoming public events, reviewed sources, appointed Lisbon steward or event-specific practical facts. City Launch Studio requires eight real events in 30 days, five verified places or organizers, two reviewed sources and a steward. Keep discovery, comparison and access details free.
+The public pilot remains closed. Production had no upcoming public events, reviewed sources, appointed Lisbon steward or event-specific practical facts. City Launch Studio requires eight real events in 30 days across three categories, five verified local entities (organizations, venues or city-specific resources), two independent reviewed sources, an accountable steward, at least 90% provenance coverage and no critical issues.
+
+At production revision `8e330ab72c8b`, Lisbon and Porto each had zero events in the window, verified organizations, verified venues, verified city-specific resources, eligible source owners and active stewards. Both remained in development. The 17 general resources do not qualify. A second municipal preview again found 380 distinct listings and no eligible timed event. Seven isolated gate and review tests passed, including the exact threshold, each missing criterion, demo exclusion and human approval. Keep discovery, comparison and access details free.
 
 ## Agenda Cultural de Lisboa
 
