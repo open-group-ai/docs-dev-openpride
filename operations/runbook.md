@@ -6,17 +6,15 @@
 | prod | https://openpride.run | 29901 | `openpride-prod-api`, `openpride-prod-worker` | `openpride_prod` | `/etc/openpride/prod.env` |
 | dev | https://dev.openpride.run | 29911 | `openpride-dev-api`, `openpride-dev-worker` | `openpride_dev` | `/etc/openpride/dev.env` |
 
-Host: `prod-public-eu-01` (51.77.85.58). nginx vhost `/etc/nginx/sites-enabled/openpride.run.conf` (www → apex; dev sends `X-Robots-Tag: noindex`). TLS: Let's Encrypt cert `openpride.run` (apex, www, dev), auto-renewed by certbot. Ports block 29900–29919 recorded in `/etc/grupo-open/PORTS.md`.
+Production runs on the pinned non-adult host `prod-n-r`. Confirm inventory, hostname, free space, active units and DNS before every change. Development is a separate environment. Its DNS did not establish a safe current deployment target on 13 December. Do not use historical aliases or reuse a production release path for development.
 
 Secrets live only in the env files (root:<app user> 0640) and `/etc/grupo-open/<app>/in-apps-inference.token`; never commit or print them.
 
 ## Deploy
-Branch flow: feature → `develop` → (PR) → `main`.
-```bash
-deploy/deploy.sh dev    # from develop, clean tree
-deploy/deploy.sh prod   # from main, clean tree
-```
-The script builds, rsyncs to `/srv/openpride/<env>/releases/<ts>-<sha>`, runs `migrate.js` and `seed.js` (idempotent, approved sources/resources only), flips `current`, restarts units and waits for `/readyz` to report the new revision; on failure it restores the previous `current` and restarts. Five releases are kept.
+1. Merge the feature PR to `develop`, then open the release PR to `main`. Require the self-hosted affected check, protected checks and one release owner. Record the head SHA and CI run attempt.
+2. Verify the GitHub artifact ZIP digest, extract it, run `sha256sum -c openpride.sha256` and compare the tar digest with the CI log. Require the embedded `source-tree` to equal the merged main tree. Stop on any mismatch. Stage the same sealed archive by digest on `release-eu-01` and verify again on the target.
+3. Hold `/srv/openpride/prod/.release.lock` with flock. Record the prior `current` target. Verify schema, take a mode 0600 custom-format backup and inspect its restore inventory before activation. This procedure assumes unchanged migrations and seed data. Plan and review any database changes separately.
+4. Extract into a fresh `releases/<UTC>-<main-short-sha>` with service group read access. Set `REVISION.env`, validate entry points and atomically replace the symlink with a same-directory rename. Restart API and worker. Roll back immediately on readiness, revision, service or artifact mismatch. Retain the backup and prior release. The historical deploy script rebuilds and prunes releases and is unsuitable for this promotion.
 
 ## Verify
 ```bash
@@ -27,14 +25,15 @@ curl -s https://openpride.run/api/v1/revision
 
 ## Rollback
 ```bash
-ssh ogp 'cd /srv/openpride/prod && ls releases'   # choose previous release
-ssh ogp 'sudo ln -sfn /srv/openpride/prod/releases/<release> /srv/openpride/prod/current && sudo systemctl restart openpride-prod-api openpride-prod-worker'
+ssh prod-n-r 'cd /srv/openpride/prod && ls releases'   # choose previous release
+# Under the same release lock, after checking the previous path and schema compatibility
+ssh prod-n-r 'cd /srv/openpride/prod && flock -n .release.lock bash -ec "test -f releases/PRIOR_RELEASE/REVISION.env && ln -s releases/PRIOR_RELEASE .rollback && mv -T .rollback current && sudo systemctl restart openpride-prod-api openpride-prod-worker"'
 ```
-Migrations are additive; do not roll back schema without a written plan.
+Replace `PRIOR_RELEASE` with the recorded directory name. Verify both services and the prior revision again. Migrations are additive, do not roll back schema without a written plan.
 
 ## Logs
 ```bash
-ssh ogp 'sudo journalctl -u openpride-prod-worker -n 100 --no-pager'
+ssh prod-n-r 'sudo journalctl -u openpride-prod-worker -n 100 --no-pager'
 ```
 Worker logs are JSON lines (`job_ok`, `job_failed`). Outbox dead letters are visible in `/admin` → Outbox.
 

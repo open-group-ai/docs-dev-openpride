@@ -4,6 +4,8 @@ Engineering documentation for OpenPride (https://openpride.run).
 
 The implementation source of truth is https://github.com/open-group-ai/openpride. This repository holds architecture, product and API decisions, integration contracts, security and privacy records, operations runbooks, release evidence and test traceability.
 
+[Latest discovery release, evidence and provider gates](releases/2026-12-13-trusted-discovery.md)
+
 ## Planned documentation
 
 - Architecture and system boundaries
