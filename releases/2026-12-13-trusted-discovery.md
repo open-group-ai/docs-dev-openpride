@@ -1,5 +1,13 @@
 # Trusted discovery and private planning · 13 December 2026
 
+## Private discovery and series updates at 08:44 UTC
+
+[Release 1e765a7355c3](https://github.com/open-group-ai/openpride/pull/234) promoted develop `a495d75` after both affected checks and CodeQL passed. The [CI archive](https://github.com/open-group-ai/openpride/actions/runs/49088210802) matched the GitHub ZIP digest, merged tree and relay copy. The tar SHA-256 was `cb919b2d98bbb62ff6ac0711358e9ef2944300bcef4f8143591357019adb6840`. The production files matched the archive. Both services were active and public readiness returned the expected revision and 35 migrations.
+
+The release lock protected backup `20261213084417` and the atomic switch from `8028da643509`. The restore inventory was checked before applying only 0035. The additive occurrence inbox records one delivery per member, event and revision. On rollback retain that table and restore the prior release link and both services. No seed ran. The recurring QA timer was disabled and verified inactive. Development DNS still points to the reserved personal production address. Keep development deployment suspended until routing is isolated.
+
+[Private discovery](https://github.com/open-group-ai/openpride/pull/232) and [series notifications](https://github.com/open-group-ai/openpride/pull/233) passed focused checks alongside [locale and chat changes](https://github.com/open-group-ai/openpride/pull/236). The isolated run passed 40 database checks, 13 policy and discovery tests and four temporary component checks. Rerunning migrations was a no-op. Browser and device acceptance remain open.
+
 ## Production receipt
 
 The release owner promoted the self-hosted PR artifacts without a rebuild. All ZIP digests matched GitHub. Each tar digest matched the producing job and the release relay. The embedded source tree matched the main merge tree. The production file checks covered every archived API and web output. After each switch, both units were active, public readiness reported the expected revision and the database returned all 34 migrations. No migration, seed, new provider grant or store listing was applied.
