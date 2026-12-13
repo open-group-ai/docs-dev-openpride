@@ -1,0 +1,3 @@
+# Agent discovery alias
+
+[Change #333](https://github.com/open-group-ai/openpride/pull/333) and [release #334](https://github.com/open-group-ai/openpride/pull/334) shipped deeba02f6e62. Five isolated discovery tests and API typechecking passed. [CI run](https://github.com/open-group-ai/openpride/actions/runs/49180231041) sealed the API. The unchanged web target came from df21726eec7d. Release SHA-256 `81529e285051ca971418042ba3fc4b2140937eda9358e9bb3645e50ab2f14380` matched across relay and production. Backup stamp 20261213234331 precedes activation. Both services were active and the revision matched. The archive retained the localized footer link and both public card paths returned equal JSON. Independent mobile and screen-reader confirmation remains open.

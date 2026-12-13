@@ -180,6 +180,8 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 
 Start at [Agents](https://openpride.run/agents). The machine guides at `/AGENTS.md`, `/llms.txt` and `/llms-full.txt` describe the same read boundary as `/openapi.json` and `/api/docs`.
 
+The public [agent card](https://openpride.run/.well-known/agent-card.json) and its [agents.json alias](https://openpride.run/.well-known/agents.json) return the same generated JSON. Both paths describe the MCP endpoint and its scopes. Reading the card grants no member access.
+
 - Send JSON-RPC 2.0 to `POST /mcp`. Anonymous callers get `public:read`. Use `tools/list` with the same authorization as `tools/call`.
 - An account holder can issue an expiring token in Privacy. Send it only to this endpoint as a Bearer credential for that member’s read tools. OAuth, write tools, invitations and drafts are unavailable. Revoking a token leaves any other active grant intact. Revoking all ends member access.
 - Invalid, revoked or expired credentials return HTTP 401 and `-32001`. Malformed JSON returns 400. Invalid parameters or an unknown tool yield `-32602`. Rate limiting returns 429 and `-32000`.
