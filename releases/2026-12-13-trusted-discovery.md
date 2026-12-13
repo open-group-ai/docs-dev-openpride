@@ -1,5 +1,11 @@
 # Trusted discovery and private planning · 13 December 2026
 
+## Private homepage questions at 10:55 UTC
+
+[Release f34ed9ff799f](https://github.com/open-group-ai/openpride/pull/248) includes [private handoff and Porto recovery](https://github.com/open-group-ai/openpride/pull/247). Homepage submissions use a single-use, member-bound reference valid for one minute in the current tab. Legacy question links prefill the editor without a submission. In Spanish, Oporto selects Porto. An empty search can be edited without sending it again.
+
+Both affected checks and CodeQL passed. The [CI ZIP](https://github.com/open-group-ai/openpride/actions/runs/49099801040), source tree, relay and installed assets matched. Archive SHA-256 was `216a5beea1bc40aeed5a98d4fa7de4d5d9edd73bb5b1710cc41a0c1bfbe7278c`. Restore point `20261213105559` retains `70bddf8ad702`. Both services were active and readiness returned 35 migrations without a seed or schema change. Fifteen isolated checks, two typechecks and a component check passed. Independent development confirmation remains open.
+
 ## Concierge and gateway recovery at 10:11 UTC
 
 [Production 70bddf8ad702](https://github.com/open-group-ai/openpride/pull/245) includes the [decision controls and inference receipt checks](https://github.com/open-group-ai/openpride/pull/244). CodeQL and both affected checks passed. Verified [CI archive](https://github.com/open-group-ai/openpride/actions/runs/49096054453) ZIP, source tree, relay, installed files and tar SHA-256 `71b508a5d75ba2e78147450af84db9270f7a589cd8dda54da1e7f61883872b1d`. Restore point `20261213101151` includes the database and root-only environment backup for `e0f636519eae`. Both services were active. Readiness showed 35 migrations. No seed or migration ran.
