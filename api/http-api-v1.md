@@ -304,3 +304,7 @@ The review lasts 15 minutes. Retrying an accepted review during receipt retentio
 `GET /api/v1/auth/methods` reports `demo` only for an available shared member in a designated development or test database. The corresponding `POST /api/v1/auth/demo` accepts no role selection. Suspended, staff, organization and group leadership accounts are ineligible. Ordinary signup cannot claim the reserved demo domain. Existing access is rechecked for the reserved member. One-click entry is absent in production.
 
 The [role and vault reference](https://github.com/open-group-ai/openpride/blob/develop/Demo%20Credentials.md) describes the operator-only seed. Role passwords belong in the development vault. Never return them through the API. Treat shared activity as visible to other testers.
+
+### RSVP capacity
+
+A successful `POST /api/v1/events/:id/rsvp` returns `status`, `going_count` and `waitlist`. The counts reflect the transaction after any waitlist promotion. Cancelling a confirmed place can leave the event full. An idempotent replay returns its saved response, which can predate the counts. The web detail page applies available totals immediately and then refreshes the event.
