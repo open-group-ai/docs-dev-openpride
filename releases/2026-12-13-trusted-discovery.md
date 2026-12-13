@@ -1,5 +1,13 @@
 # Trusted discovery and private planning · 13 December 2026
 
+## Localized native suggestions
+
+[Release 790b6ef90d70](https://github.com/open-group-ai/openpride/pull/251) includes [localized Concierge constraints](https://github.com/open-group-ai/openpride/pull/250). Lisbon and Oporto resolve to Lisboa and Porto. The localized weekend suggestions use the remaining Saturday and Sunday in Europe/Lisbon. An explicit price still takes precedence. Account and request language take precedence over a guest's Accept-Language header.
+
+Twenty isolated checks and two typechecks passed. A focused Mac128 check compiled the [native composer model](https://github.com/open-group-ai/openpride-ios/blob/0a1f75f53dd1170811464a8c0b08c0a4985f93f3/ios/App/Sources/Features/Concierge/ConciergeScreen.swift) with its request method, encoder and an isolated transport. Both disabled inference and a local gateway fixture returned exactly one paid, family-friendly, alcohol-free Porto event for a member with Lisboa as the default city. The check used a reduced response decoder. Device UI, the development host and store acceptance remain separate gates.
+
+The [CI archive](https://github.com/open-group-ai/openpride/actions/runs/49105221225) matched SHA-256 `d45f2f6cb59ce337ba69915ecab1fdc33d08d6f41156c00505a30bfbd4e7b3ad`. Restore point `20261213123130` retains `f34ed9ff799f`. API and worker were active with 35 migrations and no seed changes.
+
 ## Private homepage questions at 10:55 UTC
 
 [Release f34ed9ff799f](https://github.com/open-group-ai/openpride/pull/248) includes [private handoff and Porto recovery](https://github.com/open-group-ai/openpride/pull/247). Homepage submissions use a single-use, member-bound reference valid for one minute in the current tab. Legacy question links prefill the editor without a submission. In Spanish, Oporto selects Porto. An empty search can be edited without sending it again.
