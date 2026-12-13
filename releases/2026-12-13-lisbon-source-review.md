@@ -1,0 +1,26 @@
+# Lisbon source review · 13 December 2026
+
+The public pilot remains closed. Production had no upcoming public events, reviewed sources, appointed Lisbon steward or event-specific practical facts. City Launch Studio requires eight real events in 30 days, five verified places or organizers, two reviewed sources and a steward. Keep discovery, comparison and access details free.
+
+## Agenda Cultural de Lisboa
+
+The [municipal catalog entry](https://dados.gov.pt/pt/datasets/agenda-cultural-de-lisboa/) lists Município de Lisboa, CC BY 4.0 and the [events resource](https://www.agendalx.pt/wp-json/agendalx/v1/events). The catalog provides no refresh frequency. Treat polling frequency as an operator choice. Retain attribution and a link to each listing. Restrict any future import to reviewed facts. Exclude descriptions and imagery from publication.
+
+A read-only retrieval via the existing importer received 38 data pages containing 380 distinct records, followed by an empty page. The relevance and date filters returned one candidate without a single stated start time. No time was inferred. No event, draft, source or rights approval was created.
+
+The [import change](https://github.com/open-group-ai/openpride/pull/258) rejects failed or malformed continuation pages and an exhausted page budget. Preserve the previous evidence and organizer warnings on failure. Retry the preview after checking the feed. The same calendar validity and horizon apply to single-day and repeated dates.
+
+For activation, a human source reviewer must verify terms, contact and ownership, record the permitted fields and review schedule, inspect a fresh preview and approve a genuine dated listing. Check its source revision, any conflicting fields and the rollback record. Do not count a source preview as pilot coverage.
+
+## Venue evidence
+
+The [Teatros catalog](https://dados.gov.pt/pt/datasets/teatros/) lists CC0 and an unknown refresh interval. The [municipal layer schema](https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POICultura/FeatureServer/4?f=json) supplies GlobalID, COD_SIG, name, address, contact, website and activity information. It has no structured fields for entrance, toilet, seating, quiet space or interpretation. No verified event-to-venue key was established. Keep the layer outside the practical facts registry. Never infer access from a venue name, general description or missing field. Use a reviewed organizer statement with scope and expiry, or link to the source and show uncertainty.
+
+## Priorities for a consented pilot
+
+1. Separate entrance and toilet evidence, following the distinction in [Wheelmap’s criteria](https://news.wheelmap.org/en/FAQ/). Ask participants to identify the source and find an alternative. Measure time to source in coarse bands without recording selected criteria.
+2. Keep the city and dates when comparing nearby choices. [Everywhere Is Queer](https://www.everywhereisqueer.com/about) illustrates filterable local discovery. Measure aggregate shortlist-to-plan completions and funded inference cost per completed action. The practical shortlist uses deterministic matching.
+3. Reduce repeat organizer work with reusable location references, following [Meetup’s venue selection](https://help.meetup.com/hc/en-us/articles/39790436736525-Creating-an-event). Measure time from authorized preview to reviewed publication. Require event-specific confirmation for each changed arrangement.
+4. Make the source organizer easy to find, as in [Eventbrite’s contact and follow flow](https://www.eventbrite.com/help/en-us/articles/783059/). Measure returns after a consented update and keep unsubscribe available.
+
+No production counter rows for compare, shortlist display, shortlist saves or practical source opens were present in the prior 30 days. A save and a completed plan are distinct outcomes. No conversion rate, retention estimate or target is established.
