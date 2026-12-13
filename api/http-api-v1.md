@@ -174,7 +174,17 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | POST | `/api/v1/plans/:id/leave` |
 | PATCH | `/api/v1/plans/:id/me` |
 
+## Agent access
+
+Start at [Agents](https://openpride.run/agents). The machine guides at `/AGENTS.md`, `/llms.txt` and `/llms-full.txt` describe the same read boundary as `/openapi.json` and `/api/docs`.
+
+- Send JSON-RPC 2.0 to `POST /mcp`. Anonymous callers get `public:read`. Use `tools/list` with the same authorization as `tools/call`.
+- An account holder can issue an expiring token in Privacy. Send it only to this endpoint as a Bearer credential for that member’s read tools. OAuth, write tools, invitations and drafts are unavailable. Revoking a token leaves any other active grant intact. Revoking all ends member access.
+- Invalid, revoked or expired credentials return HTTP 401 and `-32001`. Malformed JSON returns 400. Invalid parameters or an unknown tool yield `-32602`. Rate limiting returns 429 and `-32000`.
+
 ## captures
+
+A public link is required before saving. Credential-bearing, private or reserved addresses, onion links and meeting invitations are refused. Fetches check redirects and resolved destinations separately. A lexical pass alone never authorizes network access.
 
 Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and `FEATURE_CAPTURE_FETCH`. Links are https only, tracking parameters are stripped, and links carrying secrets or private hosts are refused (`422 private_url`). Captures expire after 14 days; resume links after 30 minutes and only for the issuing account.
 
@@ -258,3 +268,9 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 | POST | `/api/v1/admin/places` |
 | PATCH | `/api/v1/admin/places/:id` |
 | POST | `/api/v1/admin/places/:id/verify` |
+
+## Confirmation and retries
+
+Each authenticated Concierge turn has its own run ID. Continuing an unanswered proposal cancels that proposal. Pass the new ID to `POST /api/v1/concierge/:runId/confirm` with the selected action indexes. Identical retries replay the stored receipt. A different selection cannot reuse that receipt. Review again after HTTP 409 `proposal_changed` when a source changes, is withdrawn or the 30-minute window expires.
+
+For a matched capture, echo the revision included in the preview. HTTP 409 `stale` supplies a refreshed preview. Do not auto-confirm it. Cancelled sources cannot be added. Re-adding the same occurrence through `POST /api/v1/plans/:id/items` returns the existing item ID with HTTP 200. A newly created item returns 201.
