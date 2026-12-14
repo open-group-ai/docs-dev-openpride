@@ -7,3 +7,7 @@ Account calls POST /api/v1/auth/signup with a display name, email, password and 
 Demo access requires the staging base and an affirmative response from /api/v1/auth/methods before POST /api/v1/auth/demo. Tests use a fake transport. The production client skips both demo requests. Keep real personal information out of shared demos.
 
 Discover links to the current environment for cities, places, community, news, Passport and the needs shortlist. Event detail has one full heading below the back control. To roll back, revert #21 on develop and promote the verified revert through main. No database or signing change is required.
+
+## Event search
+
+[Android #24](https://github.com/open-group-ai/openpride-android/pull/24) reached main at `4bb5819`. Event queries wait 300 ms after the last edit. A new query or explicit search cancels the previous request. Concierge requires explicit submission. Virtual time tests cover cancellation and dispatch. Keyboard dismissal and layout still need independent device confirmation.
