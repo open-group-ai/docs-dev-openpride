@@ -11,3 +11,7 @@ Discover links to the current environment for cities, places, community, news, P
 ## Event search
 
 [Android #24](https://github.com/open-group-ai/openpride-android/pull/24) reached main at `4bb5819`. Event queries wait 300 ms after the last edit. A new query or explicit search cancels the previous request. Concierge requires explicit submission. Virtual time tests cover cancellation and dispatch. Keyboard dismissal and layout still need independent device confirmation.
+
+## Discover cards
+
+[Android #26](https://github.com/open-group-ai/openpride-android/pull/26) reached main at `f30cdff`. Discover keeps the supplied venue and city. Only online events with neither value show a remote location fallback. A nonblank series_public_id or a resolved series adds a series label. All 54 isolated JVM combinations passed across English, Portuguese and Spanish. Device confirmation remains open.
