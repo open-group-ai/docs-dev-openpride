@@ -310,3 +310,9 @@ The [role and vault reference](https://github.com/open-group-ai/openpride/blob/d
 ### RSVP capacity
 
 A successful `POST /api/v1/events/:id/rsvp` returns `status`, `going_count` and `waitlist`. The counts reflect the transaction after any waitlist promotion. Cancelling a confirmed place can leave the event full. An idempotent replay returns its saved response, which can predate the counts. The web detail page applies available totals immediately and then refreshes the event.
+
+### Travel in a shared plan
+
+The web client sends a timed note to `POST /api/v1/plans/:id/items`. It converts both local times in one selected zone to instants and sends `kind` set to `note`, a route in `note`, and `startsAt` and `endsAt`. The client rejects skipped local times and arrivals at or before departure. The plan response uses `starts_at` and `ends_at`. Plan members can read the route. Calendar downloads omit the note.
+
+[Database coverage](https://github.com/open-group-ai/openpride/pull/473) includes an overnight journey, refusal of a write from outside the plan, calendar privacy and a watched event whose time zone alone changed. [Organizer checks](https://github.com/open-group-ai/openpride/pull/475) distinguish Bristol Pride Day from its wider festival. The staff list has seven research drafts. Matching a date never publishes a listing.
