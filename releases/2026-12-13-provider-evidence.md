@@ -2,7 +2,7 @@
 
 | Release | Revision and CI | Restore point | Archive SHA-256 |
 | --- | --- | --- | --- |
-| [#264](https://github.com/open-group-ai/openpride/pull/264) | [`8e330ab72c8b`](https://github.com/open-group-ai/openpride/actions/runs/49152248833) | `20261213192857` | `22ea7587d779e5fb8d3455725e6f68005c211ee335d28947540f07ae5f535a47` |
+| [#264](https://github.com/open-group-ai/openpride/pull/264) | `8e330ab72c8b` (run 49152248833) | `20261213192857` | `22ea7587d779e5fb8d3455725e6f68005c211ee335d28947540f07ae5f535a47` |
 
 [Provider change](https://github.com/open-group-ai/openpride/pull/263) checks the provider health payload and verifies the canonical HTML destination for a published, non-demo event before reporting OpenParty detail as available. One verified destination does not establish every event's freshness. OpenMedia health confers no account permissions. Both typechecks and eleven focused tests passed. The sealed production archive retained 35 migrations and both units returned active.
 

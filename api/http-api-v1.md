@@ -1,6 +1,6 @@
 # OpenPride HTTP API (v1)
 
-Generated from `openpride/apps/api/src/routes/*.ts` on 2026-12-05 (167 routes, rev 16f33c2). Source of truth is the code; regenerate when routes change.
+Generated from `openpride/apps/api/src/routes/*.ts` on 2026-12-18 (322 routes, develop 53babd5). Source of truth is the code; regenerate when routes change.
 
 ## Conventions
 
@@ -20,6 +20,8 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 
 | Method | Path |
 |---|---|
+| POST | `/api/v1/auth/demo` |
+| POST | `/api/v1/auth/email-signup` |
 | POST | `/api/v1/auth/login` |
 | POST | `/api/v1/auth/logout` |
 | POST | `/api/v1/auth/magic-link` |
@@ -44,6 +46,7 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | GET | `/api/v1/events` |
 | GET | `/api/v1/events/:id/calendar.ics` |
 | GET | `/api/v1/events/:ref` |
+| GET | `/api/v1/events/recovery` |
 | GET | `/api/v1/groups` |
 | GET | `/api/v1/integrations` |
 | GET | `/api/v1/news` |
@@ -54,6 +57,7 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | GET | `/api/v1/profiles/:id` |
 | GET | `/api/v1/resources` |
 | GET | `/api/v1/search` |
+| GET | `/api/v1/series/:publicId/dates` |
 
 ## member
 
@@ -65,6 +69,9 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | PUT | `/api/v1/me/blocks/:id` |
 | GET | `/api/v1/me/calendar` |
 | GET | `/api/v1/me/calendar.ics` |
+| DELETE | `/api/v1/me/event-options/:eventId` |
+| GET | `/api/v1/me/event-options/:eventId` |
+| PUT | `/api/v1/me/event-options/:eventId` |
 | DELETE | `/api/v1/me/follows/organization/:id` |
 | PUT | `/api/v1/me/follows/organization/:id` |
 | GET | `/api/v1/me/home` |
@@ -80,6 +87,13 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | GET | `/api/v1/me/saved` |
 | DELETE | `/api/v1/me/saved/:kind/:id` |
 | PUT | `/api/v1/me/saved/:kind/:id` |
+| GET | `/api/v1/me/saved/event/:id/wallet/apple` |
+| POST | `/api/v1/me/saved/event/:id/wallet/google` |
+| GET | `/api/v1/me/series-follows` |
+| DELETE | `/api/v1/me/series-follows/:publicId` |
+| PATCH | `/api/v1/me/series-follows/:publicId` |
+| PUT | `/api/v1/me/series-follows/:publicId` |
+| GET | `/api/v1/me/series-follows/:publicId/updates` |
 | POST | `/api/v1/reports` |
 | POST | `/api/v1/reports/:id/appeal` |
 | POST | `/api/v1/volunteer-roles/:id/signup` |
@@ -109,24 +123,33 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 
 | Method | Path |
 |---|---|
+| GET | `/api/v1/me/org-invites` |
+| POST | `/api/v1/me/org-invites/:inviteId` |
 | GET | `/api/v1/me/orgs` |
+| POST | `/api/v1/organize/duplicates` |
 | GET | `/api/v1/organize/events` |
 | POST | `/api/v1/organize/events` |
 | DELETE | `/api/v1/organize/events/:id` |
 | GET | `/api/v1/organize/events/:id` |
 | PUT | `/api/v1/organize/events/:id` |
 | POST | `/api/v1/organize/events/:id/announce` |
+| PUT | `/api/v1/organize/events/:id/attendance-options` |
 | POST | `/api/v1/organize/events/:id/cancel` |
 | POST | `/api/v1/organize/events/:id/publication-review` |
 | POST | `/api/v1/organize/events/:id/publish` |
 | POST | `/api/v1/organize/events/:id/roles` |
 | POST | `/api/v1/organize/events/:id/social` |
+| PUT | `/api/v1/organize/events/:id/volunteer-settings` |
+| POST | `/api/v1/organize/events/:id/volunteers/message` |
 | POST | `/api/v1/organize/extract` |
 | DELETE | `/api/v1/organize/roles/:roleId` |
+| PATCH | `/api/v1/organize/roles/:roleId` |
 | PATCH | `/api/v1/organize/social/:draftId` |
 | POST | `/api/v1/orgs` |
 | PATCH | `/api/v1/orgs/:id` |
 | POST | `/api/v1/orgs/:id/claim` |
+| GET | `/api/v1/orgs/:id/invites` |
+| DELETE | `/api/v1/orgs/:id/invites/:inviteId` |
 | GET | `/api/v1/orgs/:id/members` |
 | POST | `/api/v1/orgs/:id/members` |
 | DELETE | `/api/v1/orgs/:id/members/:userId` |
@@ -165,13 +188,18 @@ Concierge workflows: `POST /api/v1/concierge/workflows/:name` creates a run that
 | GET | `/api/v1/plan-invites/:token` |
 | POST | `/api/v1/plan-invites/:token/join` |
 | GET | `/api/v1/plans/:id` |
+| PUT | `/api/v1/plans/:id/alerts` |
 | GET | `/api/v1/plans/:id/calendar.ics` |
+| GET | `/api/v1/plans/:id/day` |
 | GET | `/api/v1/plans/:id/invites` |
 | POST | `/api/v1/plans/:id/invites` |
 | DELETE | `/api/v1/plans/:id/invites/:inviteId` |
 | POST | `/api/v1/plans/:id/items` |
 | DELETE | `/api/v1/plans/:id/items/:itemId` |
 | PATCH | `/api/v1/plans/:id/items/:itemId` |
+| POST | `/api/v1/plans/:id/items/:itemId/acknowledge` |
+| GET | `/api/v1/plans/:id/items/:itemId/alternatives` |
+| POST | `/api/v1/plans/:id/items/:itemId/replace` |
 | PUT | `/api/v1/plans/:id/items/:itemId/vote` |
 | POST | `/api/v1/plans/:id/leave` |
 | PATCH | `/api/v1/plans/:id/me` |
@@ -195,8 +223,8 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 | Method | Path |
 |---|---|
 | POST | `/api/v1/captures/check` (guest; preview and canonical match, nothing stored, 60 per 10 min per IP) |
-| POST | `/api/v1/captures` `{url, surface: web\|ios\|android\|chrome\|share_target\|concierge}` |
 | GET | `/api/v1/captures` |
+| POST | `/api/v1/captures` `{url, surface: web\|ios\|android\|chrome\|share_target\|concierge}` |
 | GET | `/api/v1/captures/:id` (410 `expired`) |
 | PATCH | `/api/v1/captures/:id` `{revision, title?, starts_at?, ends_at?, timezone?, venue?, notes?}` (409 `stale` with the newer capture, 409 `not_editable`) |
 | DELETE | `/api/v1/captures/:id` |
@@ -214,6 +242,7 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 | POST | `/api/v1/concierge/:runId/confirm` |
 | DELETE | `/api/v1/concierge/history` |
 | GET | `/api/v1/concierge/history` |
+| GET | `/api/v1/me/ai-usage` |
 
 ## workflows
 
@@ -223,7 +252,9 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 | GET | `/api/v1/concierge/runs/:id` |
 | POST | `/api/v1/concierge/runs/:id/cancel` |
 | POST | `/api/v1/concierge/runs/:id/confirm` |
+| POST | `/api/v1/concierge/runs/:id/replan` |
 | POST | `/api/v1/concierge/runs/:id/resume` |
+| POST | `/api/v1/concierge/series-dates` |
 | GET | `/api/v1/concierge/tools` |
 | GET | `/api/v1/concierge/workflows` |
 | POST | `/api/v1/concierge/workflows/:name` |
@@ -236,24 +267,35 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 | GET | `/api/v1/admin/appeals` |
 | POST | `/api/v1/admin/appeals/:id` |
 | GET | `/api/v1/admin/audit` |
+| GET | `/api/v1/admin/captures` |
+| GET | `/api/v1/admin/captures/:id/history` |
+| POST | `/api/v1/admin/captures/:id/retry` |
+| GET | `/api/v1/admin/claims` |
 | POST | `/api/v1/admin/claims/:id` |
+| POST | `/api/v1/admin/claims/:id/revoke` |
 | GET | `/api/v1/admin/flags` |
 | PUT | `/api/v1/admin/flags/:key` |
 | GET | `/api/v1/admin/integrations` |
 | POST | `/api/v1/admin/integrations/check` |
 | POST | `/api/v1/admin/integrations/openparty/sync` |
+| GET | `/api/v1/admin/jobs` |
+| POST | `/api/v1/admin/jobs/:name/run` |
 | GET | `/api/v1/admin/news/items` |
 | PATCH | `/api/v1/admin/news/items/:id` |
 | GET | `/api/v1/admin/news/sources` |
 | POST | `/api/v1/admin/news/sources` |
 | PATCH | `/api/v1/admin/news/sources/:id` |
 | POST | `/api/v1/admin/news/sources/:id/fetch` |
+| GET | `/api/v1/admin/ops` |
 | GET | `/api/v1/admin/orgs` |
 | POST | `/api/v1/admin/orgs/:id/verification` |
 | GET | `/api/v1/admin/outbox` |
+| POST | `/api/v1/admin/outbox/retry` |
 | GET | `/api/v1/admin/overview` |
 | GET | `/api/v1/admin/reports` |
 | POST | `/api/v1/admin/reports/:id/resolve` |
+| GET | `/api/v1/admin/source-suggestions` |
+| GET | `/api/v1/admin/unserved-cities` |
 | GET | `/api/v1/admin/users` |
 | PATCH | `/api/v1/admin/users/:id` |
 
@@ -264,14 +306,191 @@ Capture contract v1 (OP-EVO-2026-12-07-01). Feature flags `FEATURE_CAPTURE` and 
 | GET | `/api/v1/admin/capabilities` |
 | GET | `/api/v1/admin/cities` |
 | POST | `/api/v1/admin/cities/:slug/launch-status` |
+| GET | `/api/v1/admin/cities/:slug/readiness` |
+| GET | `/api/v1/admin/cities/:slug/stewards` |
+| POST | `/api/v1/admin/cities/:slug/stewards` |
 | GET | `/api/v1/admin/corrections` |
 | POST | `/api/v1/admin/corrections/:id/resolve` |
 | POST | `/api/v1/admin/graph/edges` |
 | DELETE | `/api/v1/admin/graph/edges/:id` |
+| POST | `/api/v1/admin/imports/:id/commit` |
+| POST | `/api/v1/admin/imports/:id/reject` |
+| POST | `/api/v1/admin/imports/:id/rollback` |
 | GET | `/api/v1/admin/places` |
 | POST | `/api/v1/admin/places` |
 | PATCH | `/api/v1/admin/places/:id` |
 | POST | `/api/v1/admin/places/:id/verify` |
+| GET | `/api/v1/admin/sources` |
+| POST | `/api/v1/admin/sources` |
+| PATCH | `/api/v1/admin/sources/:id` |
+| GET | `/api/v1/admin/sources/:id/imports` |
+| POST | `/api/v1/admin/sources/:id/imports` |
+| POST | `/api/v1/admin/sources/:id/places` |
+| POST | `/api/v1/admin/sources/:id/replay` |
+| POST | `/api/v1/admin/sources/:id/terms-review` |
+| DELETE | `/api/v1/admin/stewards/:id` |
+
+## activation
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/me/digest-preview` |
+| GET | `/api/v1/me/follows` |
+| DELETE | `/api/v1/me/follows/:kind/:key` |
+| PUT | `/api/v1/me/follows/:kind/:key` |
+| PUT | `/api/v1/me/onboarding` |
+| POST | `/api/v1/unsubscribe` |
+
+## agents
+
+| Method | Path |
+|---|---|
+| GET | `/agents` |
+| GET | `/api/docs` |
+| GET | `/api/v1/me/agent-tokens` |
+| POST | `/api/v1/me/agent-tokens` |
+| PUT | `/api/v1/me/agent-tokens/:id/inbox-hook` |
+| PUT | `/api/v1/me/agent-tokens/:id/plan-hook` |
+| GET | `/api/v1/me/inbox` |
+| POST | `/api/v1/me/inbox` |
+| DELETE | `/api/v1/me/inbox/:id` |
+| POST | `/api/v1/me/inbox/:id/` |
+| POST | `/api/v1/me/inbox/poster` |
+| GET | `/llms-full.txt` |
+| GET | `/llms.txt` |
+| GET | `/mcp` |
+| POST | `/mcp` |
+| GET | `/openapi.json` |
+
+## analytics
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/admin/analytics` |
+| GET | `/api/v1/admin/pilot-metrics` |
+| POST | `/api/v1/admin/pilot-metrics/baselines` |
+| POST | `/api/v1/analytics/events` |
+
+## connectors
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/calendar/:file` |
+| DELETE | `/api/v1/me/calendar-feed` |
+| GET | `/api/v1/me/calendar-feed` |
+| POST | `/api/v1/me/calendar-feed` |
+| DELETE | `/api/v1/me/push-subscriptions` |
+| GET | `/api/v1/me/push-subscriptions` |
+| POST | `/api/v1/me/push-subscriptions` |
+| POST | `/api/v1/me/push-subscriptions/test` |
+| GET | `/api/v1/push/public-key` |
+
+## identities
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/me/identities` |
+| DELETE | `/api/v1/me/identities/:provider` |
+
+## inboxCalendar
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/me/inbox/:id/google` |
+
+## oauth
+
+| Method | Path |
+|---|---|
+| GET | `/.well-known/oauth-authorization-server` |
+| GET | `/.well-known/oauth-protected-resource` |
+| GET | `/.well-known/oauth-protected-resource/mcp` |
+| GET | `/api/v1/oauth/consent` |
+| POST | `/api/v1/oauth/consent` |
+| GET | `/oauth/authorize` |
+| POST | `/oauth/register` |
+
+## partner
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/organize/events/:id/repeat` |
+| GET | `/api/v1/orgs/:id/audit` |
+| GET | `/api/v1/orgs/:id/overview` |
+| GET | `/api/v1/orgs/:id/review` |
+| POST | `/api/v1/orgs/:id/review/batches/:bid/undo` |
+| POST | `/api/v1/orgs/:id/review/confirm` |
+| POST | `/api/v1/orgs/:id/review/corrections/:cid/apply` |
+| POST | `/api/v1/orgs/:id/review/corrections/:cid/dispute` |
+
+## passkeys
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/auth/passkey` |
+| POST | `/api/v1/auth/passkey/options` |
+| DELETE | `/api/v1/me/passkey` |
+| GET | `/api/v1/me/passkey` |
+| POST | `/api/v1/me/passkey` |
+| POST | `/api/v1/me/passkey/options` |
+
+## phone
+
+| Method | Path |
+|---|---|
+| POST | `/api/v1/auth/phone/finish` |
+| POST | `/api/v1/auth/phone/start` |
+
+## planDecisions
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/plans/:id/decision` |
+| POST | `/api/v1/plans/:id/decision` |
+| POST | `/api/v1/plans/:id/decision/:roundId/${action}` |
+| DELETE | `/api/v1/plans/:id/decision/:roundId/answers` |
+| PUT | `/api/v1/plans/:id/decision/:roundId/answers` |
+| POST | `/api/v1/plans/:id/decision/:roundId/confirm` |
+
+## planRecovery
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/plans/:id/changes` |
+| POST | `/api/v1/plans/:id/changes/seen` |
+| GET | `/api/v1/plans/:id/recovery` |
+| POST | `/api/v1/plans/:id/recovery` |
+| GET | `/api/v1/plans/:id/recovery/:rid` |
+| POST | `/api/v1/plans/:id/recovery/:rid/cancel` |
+| POST | `/api/v1/plans/:id/recovery/:rid/confirm` |
+| POST | `/api/v1/plans/:id/recovery/suggest` |
+
+## practical
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/admin/practical-facts` |
+| PATCH | `/api/v1/admin/practical-facts/:id` |
+| GET | `/api/v1/admin/practical-health` |
+| POST | `/api/v1/discover/shortlist` |
+| GET | `/api/v1/events/compare` |
+| GET | `/api/v1/organize/events/:id/practical` |
+| PUT | `/api/v1/organize/events/:id/practical` |
+
+## providerStatus
+
+| Method | Path |
+|---|---|
+
+## savedSearches
+
+| Method | Path |
+|---|---|
+| GET | `/api/v1/me/saved-searches` |
+| POST | `/api/v1/me/saved-searches` |
+| DELETE | `/api/v1/me/saved-searches/:id` |
+| PATCH | `/api/v1/me/saved-searches/:id` |
+| GET | `/api/v1/me/saved-searches/:id/matches` |
 
 ## Confirmation and retries
 

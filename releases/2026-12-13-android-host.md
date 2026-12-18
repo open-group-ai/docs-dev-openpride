@@ -7,7 +7,7 @@ At 22:36 UTC on 13 December 2026, [Android #19](https://github.com/open-group-ai
 | staging | dev.openpride.run | Both labels in English, Portuguese and Spanish matched |
 | prod | openpride.run | Both labels in English, Portuguese and Spanish matched |
 
-Checked manifest substitution for HTTPS paths under `/events/` and `/capture/r/`. Eleven focused JVM checks passed per API base. The server association test and [promotion CI](https://github.com/open-group-ai/openpride-android/actions/runs/49172875404) passed. Public canonical event identifiers retain their production host. To roll back the labels, revert the first-parent change from #19 on develop, regenerate resources and promote after CI.
+Checked manifest substitution for HTTPS paths under `/events/` and `/capture/r/`. Eleven focused JVM checks passed per API base. The server association test and promotion CI (run 49172875404) passed. Public canonical event identifiers retain their production host. To roll back the labels, revert the first-parent change from #19 on develop, regenerate resources and promote after CI.
 
 ## Device and distribution evidence still required
 

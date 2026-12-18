@@ -26,10 +26,10 @@ All within budget.
 ## How to measure
 
 - **Client-side API latency and web vitals.** Run `perf.mjs` (Playwright plus fetch) from the QA scratch area against `https://dev.openpride.run` or production. It reports API p50/p95 (n=30, sequential), then for each page the median of 3 runs of TTFB, FCP, LCP, CLS, bytes, request count and duplicate API calls.
-- **Server-side latency.** Run curl against the API's localhost port on `ogp`, so network time is excluded.
+- **Server-side latency.** Run curl against the API's localhost port on the application host (`prod-n-r` since the move), so network time is excluded. The 2026-12-05 figures were taken on the previous host.
 - **Layout shifts.** `cls.mjs` lists the source of each layout-shift entry.
 
 ## Known limits
 
 - These are synthetic lab measurements; there is no field RUM yet. Privacy-safe analytics do not collect per-user timing. Any field measurement must stay aggregate and consent-respecting.
-- iOS launch and navigation time are not yet measured. That needs a device run on the iOS build host (mac128) once OP-IOS-001 access is restored.
+- iOS cold launch was measured only on the iPhone 18 Pro simulator: 1.80 s average with `XCTApplicationLaunchMetric` (openpride-ios develop 70b153e). Device launch and navigation times are not yet measured.
