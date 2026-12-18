@@ -12,6 +12,6 @@ Each release used affected CI and a verified archive, backup and readiness check
 
 | Release | Revision and CI | Backup UTC | Archive SHA-256 |
 | --- | --- | --- | --- |
-| [#303](https://github.com/open-group-ai/openpride/pull/303) | [`783dba690690`](https://github.com/open-group-ai/openpride/actions/runs/49168761632) | `20261213215431` | `88178f7c3055edd374cef05d52279a2c759b2006e3a52eea1a3e8a92860cd34b` |
-| [#305](https://github.com/open-group-ai/openpride/pull/305) | [`63af84885905`](https://github.com/open-group-ai/openpride/actions/runs/49169278837) | `20261213215937` | `f0448b65bfd4eb3d74379de394ea685e720b2a38284a981c9cdd9f949ef8e752` |
-| [#307](https://github.com/open-group-ai/openpride/pull/307) | [`06f1a7fa2501`](https://github.com/open-group-ai/openpride/actions/runs/49169778329) | `20261213220358` | `6a9f2c689c783f5792dfc1fb6f38c246c06bd481c06d70f2cefb70ba20226ec2` |
+| [#303](https://github.com/open-group-ai/openpride/pull/303) | `783dba690690` (run 49168761632) | `20261213215431` | `88178f7c3055edd374cef05d52279a2c759b2006e3a52eea1a3e8a92860cd34b` |
+| [#305](https://github.com/open-group-ai/openpride/pull/305) | `63af84885905` (run 49169278837) | `20261213215937` | `f0448b65bfd4eb3d74379de394ea685e720b2a38284a981c9cdd9f949ef8e752` |
+| [#307](https://github.com/open-group-ai/openpride/pull/307) | `06f1a7fa2501` (run 49169778329) | `20261213220358` | `6a9f2c689c783f5792dfc1fb6f38c246c06bd481c06d70f2cefb70ba20226ec2` |

@@ -31,8 +31,8 @@ No production counter rows for compare, shortlist display, shortlist saves or pr
 
 | Release | Revision and CI | Restore point | Archive SHA-256 |
 | --- | --- | --- | --- |
-| [#259](https://github.com/open-group-ai/openpride/pull/259) | [`7f8476d95372`](https://github.com/open-group-ai/openpride/actions/runs/49132180617) | `20261213171454` | `7859e1be00af350d6815a258260ca773c1648231139810c60f5f54ca70a77b32` |
-| [#261](https://github.com/open-group-ai/openpride/pull/261) | [`d9c31f2661f4`](https://github.com/open-group-ai/openpride/actions/runs/49139224138) | `20261213184748` | `c6ad5f8bac2a43a9bd3b39577aed43ef621259c65dc3578bb61734bedbe35f1e` |
+| [#259](https://github.com/open-group-ai/openpride/pull/259) | `7f8476d95372` (run 49132180617) | `20261213171454` | `7859e1be00af350d6815a258260ca773c1648231139810c60f5f54ca70a77b32` |
+| [#261](https://github.com/open-group-ai/openpride/pull/261) | `d9c31f2661f4` (run 49139224138) | `20261213184748` | `c6ad5f8bac2a43a9bd3b39577aed43ef621259c65dc3578bb61734bedbe35f1e` |
 
 The API and worker remained active with 35 migrations. Each archive matched the CI source tree and relay digest. No seed or schema changes were applied.
 
@@ -42,7 +42,7 @@ Ten focused import and practical evidence checks covered incomplete responses, r
 
 | Release | Revision and CI | Restore point | Archive SHA-256 |
 | --- | --- | --- | --- |
-| [#269](https://github.com/open-group-ai/openpride/pull/269) | [`2e177eb691ec`](https://github.com/open-group-ai/openpride/actions/runs/49156629115) | `20261213200324` | `5a6a60e437a7ecf962a5f5a0f9362a860654e297c856bb5f6686a569fbdb20f3` |
+| [#269](https://github.com/open-group-ai/openpride/pull/269) | `2e177eb691ec` (run 49156629115) | `20261213200324` | `5a6a60e437a7ecf962a5f5a0f9362a860654e297c856bb5f6686a569fbdb20f3` |
 
 [Launch review](https://github.com/open-group-ai/openpride/pull/268) now reports distinct linked series and organizers for the same published, public, non-demo dates in the next 30 days. A missing link contributes no identity. Use these counts to spot repeated programming from one source. They do not change the launch criteria. Seven isolated tests passed, including eight dates with one series and two organizers. Both typechecks passed.
 

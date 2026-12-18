@@ -17,3 +17,9 @@ OpenPride is a public, non-adult LGBTQ+ community and lifestyle platform (events
 
 ## Consequences
 Single-host deploy with releases + `current` symlink and instant rollback; horizontal scale later requires moving rate limits/sessions out of a single DB only if load demands it.
+
+## Later changes
+These superseded parts of the decision above. The original text is kept as the dated record.
+- **Hosting**: production and development run on `prod-n-r` as separate units and databases. See the [runbook](../operations/runbook.md).
+- **AI**: production calls the shared HTTPS inference endpoint described in the runbook. Loopback port 8600 is only the code default.
+- **Auth**: passkeys, linked identities (OpenIdentity, Sign in with Apple, Google, Meta, Instagram) and phone sign-in were added behind configuration flags. Privileged roles are no longer granted from configuration.

@@ -6,7 +6,7 @@
 | prod | https://openpride.run | 29901 | `openpride-prod-api`, `openpride-prod-worker` | `openpride_prod` | `/etc/openpride/prod.env` |
 | dev | https://dev.openpride.run | 29911 | `openpride-dev-api`, `openpride-dev-worker` | `openpride_dev` | `/etc/openpride/dev.env` |
 
-Production runs on the pinned non-adult host `prod-n-r`. Confirm inventory, hostname, free space, active units and DNS before every change. Development is a separate environment. Its DNS did not establish a safe current deployment target on 13 December. Do not use historical aliases or reuse a production release path for development.
+Both environments run on the pinned non-adult host `prod-n-r`, with separate service users, units, databases and release paths. Development moved there on 16 December. Confirm inventory, hostname, free space, active units and DNS before every change. Never reuse production paths or credentials for development.
 
 Secrets live only in the env files (root:<app user> 0640) and `/etc/grupo-open/<app>/in-apps-inference.token`; never commit or print them.
 
@@ -19,10 +19,13 @@ For each request the [client](https://github.com/open-group-ai/openpride/pull/24
 After a move, verify the approved endpoint in the API and worker without logging environment values. Check aggregate successes and failure categories by purpose in `ai_usage`. Readiness alone cannot establish inference availability. Preserve the previous environment in a root-only backup and restore it with the previous release on rollback.
 
 ## Deploy
-1. Merge the feature PR to `develop`, then open the release PR to `main`. Require the self-hosted affected check, protected checks and one release owner. Record the head SHA and CI run attempt.
-2. Verify the GitHub artifact ZIP digest, extract it, run `sha256sum -c openpride.sha256` and compare the tar digest with the CI log. Require the embedded `source-tree` to equal the merged main tree. Stop on any mismatch. Stage the same sealed archive by digest on `release-eu-01` and verify again on the target.
-3. Hold `/srv/openpride/prod/.release.lock` with flock. Record the prior `current` target. Verify schema, take a mode 0600 custom-format backup and inspect its restore inventory before activation. This procedure assumes unchanged migrations and seed data. Plan and review any database changes separately.
-4. Extract into a fresh `releases/<UTC>-<main-short-sha>` with service group read access. Set `REVISION.env`, validate entry points and atomically replace the symlink with a same-directory rename. Restart API and worker. Roll back immediately on readiness, revision, service or artifact mismatch. Retain the backup and prior release. The historical deploy script rebuilds and prunes releases and is unsuitable for this promotion.
+
+Follow [deploy/README.md](https://github.com/open-group-ai/openpride/blob/develop/deploy/README.md) in the monorepo.
+
+- **Development.** After `ci.yml` passes on `develop`, run `bash deploy/deploy-dev.sh RUN_ID` from a clean develop tip, with the development JSON on stdin. It verifies the artifact, runs the migrations and seed, switches the units and compares local and public readiness.
+- **Production.** Open the `develop` → `main` release PR and wait for the required checks. From a clean checkout of the reviewed tip, run `bash deploy/deploy.sh PR_NUMBER CI_RUN_ID PRIOR_SHA256`, using the successful `pull_request` run of that PR. The helper merges, stages the sealed archive by digest through the release relay, checks 10 GiB free and under 90% disk use, takes a database dump and activates under `/srv/openpride/prod/.release.lock`. It restores the previous release if verification fails.
+- The helper refuses migration and seed changes. Plan schema work separately, covering backup, restore, compatibility and rollback.
+- Record the CI and release digests, merge commit, previous release directory, backup and readiness in the release receipt. If a run stops after the merge, reconcile `main`, the active revision and the recorded archive before resuming. Never rebuild during recovery.
 
 ## Verify
 ```bash
@@ -46,4 +49,4 @@ ssh prod-n-r 'sudo journalctl -u openpride-prod-worker -n 100 --no-pager'
 Worker logs are JSON lines (`job_ok`, `job_failed`). Outbox dead letters are visible in `/admin` → Outbox.
 
 ## Admin access
-Accounts whose email is in `ADMIN_EMAILS` get the `admin` role at API start (never removed automatically).
+New accounts get only the `member` role. Since 13 December no configuration grants `admin` automatically. An existing admin assigns roles in `/admin` → Users, which is audited. Source review and import commits also require a human (`real` or `internal`) admin account.
