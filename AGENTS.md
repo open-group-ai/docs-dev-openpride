@@ -6,5 +6,4 @@ Maintain architecture decisions, API contracts, data ownership maps, integration
 
 Never claim an integration, provider, agent runtime, deployment or production capability is operational until it has been configured and verified. Do not document secrets, personal credentials or private member data. Preserve dated decisions and distinguish verified facts, proposals and blockers.
 
-Canonical product specification:
-https://github.com/open-group-ai/openpride/blob/develop/prompts/tasks/2026-12-05-openpride-ai-native-lgbtq-community-lifestyle-platform.md
+Publish each need once in [Open Group findings](https://github.com/open-group-ai/prompts/tree/main/findings/openpride.run). Follow the [central lifecycle](https://github.com/open-group-ai/prompts/blob/main/findings/README.md) for claims, GitHub owner actions, verification and deletion.
